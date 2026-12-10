@@ -8,6 +8,8 @@ A screen-aware, voice-first agent that guides people through **any** Indian gove
 - fixed eligibility and document rules
 - an Indian-language skills layer, in the style of Sarvam's tools, running on local open models
 
+**Status:** built and tested. The README lists every module, and `docs/edge-cases.md` lists every edge case with its test. Speech, document reading and the LLM use local models when they are configured; without them Sahayak still runs on rules, the ontology and the browser's own speech.
+
 ## Design principles
 
 1. **One ontology, many portals.** The agent understands *concepts* (applicant name, annual income, Aadhaar number), not page layouts. A new portal is a new mapping, not new code.
@@ -66,22 +68,23 @@ The key idea is the chain **Field → Concept → Document**. When a portal asks
 Each portal screen is described as data:
 
 ```yaml
-portal: state_scholarship
-screen: applicant_details
-match: { url_contains: "/scholarship/apply", heading: "Applicant Details" }
-fields:
-  - { selector: "#appName", concept: Person.name.roman, source: Aadhaar }
-  - { selector: "#dob", concept: Person.dateOfBirth, source: Aadhaar }
-  - { selector: "#income", concept: Person.annualIncome, source: IncomeCertificate }
-  - { selector: "#ifsc", concept: BankAccount.ifsc, source: BankPassbook }
-actions:
-  - { selector: "button.saveDraft", kind: save, risk: low }
-  - { selector: "button.finalSubmit", kind: submit, risk: user_only }
+portal: practice-scholarship
+service: scholarship
+screens:
+  - id: applicant
+    match: {path: "/portals/scholarship/step1.html"}
+    fields:
+      - {selector: "#fullName", concept: person.name}
+      - {selector: "#dob", concept: person.dob}
+      - {selector: "#aadhaar", concept: aadhaar.number}
+    actions:
+      - {selector: "#nextBtn", kind: next, risk: low}
+      - {selector: "#resetBtn", kind: danger, risk: never}
 ```
 
-*Selectors are illustrative.*
+This is the real format (`sahayak/data/portals/`). The document a value comes from is not in the map: the ontology knows which documents provide each concept and picks the most trusted one the citizen has. If a portal renames a field, the mapper finds it again by meaning ("self-healing").
 
-**Scaling to new portals.** On a screen with no map, the vision model plus page structure propose concept bindings. An operator approves them once, and the map is saved and reused for everyone. The ontology stays fixed; only maps grow.
+**Scaling to new portals.** On a screen with no map, the mapper scores each field's label, name, id, type and options against the ontology's synonyms in every language, and the local LLM (if configured) suggests concepts for the rest. It proposes the bindings. An operator approves them once, and the map is saved and reused for everyone. The ontology stays fixed; only maps grow.
 
 ### 1c. Rule engine
 
@@ -101,6 +104,7 @@ Every failed rule becomes a **flag** with a spoken reason: "आपकी आय 
 | `read` | explain a field, point at it | agent |
 | `low` | type into a mapped field, save a draft | agent, after the value is confirmed |
 | `user_only` | Submit, Pay, e-Sign, Send OTP | person only; the agent points and waits |
+| `never` | Reset, Cancel, Back, Delete | nobody; the agent never clicks them |
 | unmapped | anything not in a portal map | nobody; the agent only explains |
 
 Text on a page cannot add actions, because actions come only from approved maps. This is the main defence against prompt injection.
@@ -159,7 +163,7 @@ Real portals need logins and OTPs and should not see test submissions. The demo 
 
 1. **Scholarship form:** the agent fills it from Aadhaar, an income certificate and a bank passbook; it flags an income certificate that is too old.
 2. **Pension form:** a different layout, the **same ontology**. The agent fills it straight away and checks age eligibility.
-3. **A form the agent has never seen:** the vision model proposes bindings, the operator approves them, and the agent continues. This proves it is generic.
+3. **A form the agent has never seen:** Hindi labels and meaningless ids (f1–f14). The mapper proposes bindings, the operator approves them, and the agent continues. A hidden prompt-injection trap on the page is reported and ignored. This proves it is generic.
 
 Throughout, the agent speaks Hindi to the citizen, handles a Hinglish correction, and stops at Submit for the person. End with the audit log and a network monitor showing nothing left the machine.
 

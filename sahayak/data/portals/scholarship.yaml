@@ -1,0 +1,36 @@
+# Practice scholarship portal (web/portals/scholarship). Two pages.
+portal: practice-scholarship
+service: scholarship
+screens:
+  - id: applicant
+    match: {path: "/portals/scholarship/step1.html"}
+    fields:
+      - {selector: "#fullName", concept: person.name}
+      - {selector: "#fatherName", concept: person.father_name}
+      - {selector: "#dob", concept: person.dob}
+      - {selector: "#gender", concept: person.gender}
+      - {selector: "#category", concept: person.category}
+      - {selector: "#mobile", concept: person.mobile}
+      - {selector: "#aadhaar", concept: aadhaar.number}
+      - {selector: "#address", concept: person.address}
+      - {selector: "#district", concept: person.district}
+      - {selector: "#state", concept: person.state}
+      - {selector: "#pin", concept: person.pin}
+    actions:
+      - {selector: "#nextBtn", kind: next, risk: low}
+      - {selector: "#resetBtn", kind: danger, risk: never}
+  - id: academic_bank
+    match: {path: "/portals/scholarship/step2.html"}
+    fields:
+      - {selector: "#institution", concept: education.institution}
+      - {selector: "#marks", concept: education.marks_percentage}
+      - {selector: "#income", concept: person.annual_income}
+      - {selector: "#accNo", concept: bank.account_number}
+      - {selector: "#ifsc", concept: bank.ifsc}
+      - {selector: "#accHolder", concept: bank.holder_name}
+      - {selector: "#incomeCert", concept: upload.document}
+      - {selector: "#captcha", concept: auth.captcha}
+      - {selector: "#declare", concept: consent.declaration}
+    actions:
+      - {selector: "#submitBtn", kind: submit, risk: user_only}
+      - {selector: "#backBtn", kind: danger, risk: never}

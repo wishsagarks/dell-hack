@@ -1,0 +1,40 @@
+# Public services: who is eligible and which documents are needed.
+# Rules are checked by sahayak/rules.py. Every rule has a message id in phrases.yaml.
+# Values are illustrative for the practice portals, not official scheme rules.
+
+services:
+  scholarship:
+    labels: {en: "student scholarship", hi: "छात्रवृत्ति", ta: "கல்வி உதவித்தொகை"}
+    eligibility:
+      - {id: age_min, concept: person.age, op: gte, value: 15, message: age_below}
+      - {id: age_max, concept: person.age, op: lte, value: 35, message: age_above}
+      - {id: income_limit, concept: person.annual_income, op: lte, value: 250000, message: income_over}
+      - {id: marks_min, concept: education.marks_percentage, op: gte, value: 50, message: marks_below}
+    documents:
+      - {type: aadhaar}
+      - {type: income_certificate, max_age_months: 12}
+      - {type: marksheet}
+      - {type: bank_passbook}
+
+  old_age_pension:
+    labels: {en: "old-age pension", hi: "वृद्धावस्था पेंशन", ta: "முதியோர் ஓய்வூதியம்"}
+    eligibility:
+      - {id: age_min, concept: person.age, op: gte, value: 60, message: age_below}
+      - {id: income_limit, concept: person.annual_income, op: lte, value: 100000, message: income_over}
+    documents:
+      - {type: aadhaar}
+      - {type: bank_passbook}
+      - {type: income_certificate, max_age_months: 12}
+
+  ration_card:
+    labels: {en: "ration card", hi: "राशन कार्ड", ta: "குடும்ப அட்டை"}
+    eligibility:
+      - {id: income_limit, concept: person.annual_income, op: lte, value: 300000, message: income_over}
+    documents:
+      - {type: aadhaar}
+      - {type: income_certificate, max_age_months: 12}
+
+  unknown:
+    labels: {en: "this", hi: "इस", ta: "இந்த"}
+    eligibility: []
+    documents: []

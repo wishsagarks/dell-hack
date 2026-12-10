@@ -1,0 +1,59 @@
+{
+  "_note": "Fictional sample citizens for the practice portals. Aadhaar numbers start with 9999 and only pass the checksum; bank IFSC codes use the non-existent bank code SAMP.",
+  "applicants": [
+    {
+      "id": "sample-priya",
+      "name": "Priya Kumari",
+      "lang": "hi",
+      "sample": true,
+      "contact": {"person.mobile": "9000012345", "person.category": "OBC"},
+      "documents": [
+        {"id": "priya-aadhaar", "type": "aadhaar", "source": "sample", "fields": {
+          "person.name": "Priya Kumari", "person.dob": "14/03/2006", "person.gender": "Female",
+          "person.address": "Ward 7, Village Belaganj", "person.district": "Gaya", "person.state": "Bihar",
+          "person.pin": "804403", "aadhaar.number": "9999 0011 2234"}},
+        {"id": "priya-income", "type": "income_certificate", "source": "sample", "issued_on": "02/10/2025", "fields": {
+          "doc.name": "Priya Kumari", "person.annual_income": "1,80,000", "person.father_name": "Suresh Prasad"}},
+        {"id": "priya-marks", "type": "marksheet", "source": "sample", "fields": {
+          "doc.name": "PRIYA KUMARI", "education.marks_percentage": "78", "education.institution": "Government Inter College, Belaganj",
+          "person.father_name": "Suresh Prasad"}},
+        {"id": "priya-bank", "type": "bank_passbook", "source": "sample", "fields": {
+          "bank.holder_name": "PRIYA KUMARI", "bank.account_number": "3012345678901", "bank.ifsc": "SAMP0001234"}},
+        {"id": "priya-caste", "type": "caste_certificate", "source": "sample", "fields": {
+          "doc.name": "Priya Kumari", "person.category": "OBC"}}
+      ]
+    },
+    {
+      "id": "sample-ramesh",
+      "name": "Ramesh Prasad Yadav",
+      "lang": "hi",
+      "sample": true,
+      "contact": {"person.mobile": "9000012346"},
+      "documents": [
+        {"id": "ramesh-aadhaar", "type": "aadhaar", "source": "sample", "fields": {
+          "person.name": "Ramesh Prasad Yadav", "person.dob": "01/07/1959", "person.gender": "Male",
+          "person.address": "Mohalla Rampur, Near Hanuman Mandir", "person.district": "Gaya", "person.state": "Bihar",
+          "person.pin": "823001", "aadhaar.number": "9999 0044 5565"}},
+        {"id": "ramesh-bank", "type": "bank_passbook", "source": "sample", "fields": {
+          "bank.holder_name": "Ramesh P Yadav", "bank.account_number": "40123456789", "bank.ifsc": "SAMP0004567"}},
+        {"id": "ramesh-income", "type": "income_certificate", "source": "sample", "issued_on": "15/06/2026", "fields": {
+          "doc.name": "Ramesh Prasad Yadav", "person.annual_income": "72000"}}
+      ]
+    },
+    {
+      "id": "sample-lakshmi",
+      "name": "Lakshmi Sundaram",
+      "lang": "ta",
+      "sample": true,
+      "contact": {"person.mobile": "9000012347", "person.household_size": "4"},
+      "documents": [
+        {"id": "lakshmi-aadhaar", "type": "aadhaar", "source": "sample", "fields": {
+          "person.name": "Lakshmi Sundaram", "person.dob": "20/11/1981", "person.gender": "Female",
+          "person.address": "12, Kamarajar Street, Madurai", "person.district": "Madurai", "person.state": "Tamil Nadu",
+          "person.pin": "625001", "aadhaar.number": "9999 0077 8897"}},
+        {"id": "lakshmi-income", "type": "income_certificate", "source": "sample", "issued_on": "01/08/2026", "fields": {
+          "doc.name": "Latchumi Sundaram", "person.annual_income": "96000"}}
+      ]
+    }
+  ]
+}

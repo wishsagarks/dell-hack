@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahayak · Operator console</title>
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">स</span><div><b>Sahayak</b><small>Operator console</small></div></div>
+  <div class="health" id="health">checking…</div>
+  <label class="token" id="tokenBox" hidden>Access token <input id="token" type="password" autocomplete="off"></label>
+</header>
+<div class="layout">
+  <aside class="citizens">
+    <div class="row"><h2>Citizens</h2><button id="addCitizenBtn" class="ghost">+ Add</button></div>
+    <ul id="citizenList" aria-label="Citizens"></ul>
+    <form id="addCitizen" class="card" hidden>
+      <h3>New citizen</h3>
+      <label>Full name <input name="name" required maxlength="120"></label>
+      <label>Language <select name="lang"><option value="hi">हिंदी Hindi</option><option value="ta">தமிழ் Tamil</option><option value="en">English</option></select></label>
+      <label>Mobile <input name="mobile" inputmode="numeric" maxlength="13"></label>
+      <div class="actions"><button type="button" class="ghost" id="cancelAdd">Cancel</button><button type="submit">Create</button></div>
+      <p class="msg" id="addMsg"></p>
+    </form>
+    <section class="maps card">
+      <h3>Forms Sahayak knows</h3>
+      <ul id="mapList"></ul>
+    </section>
+  </aside>
+
+  <main id="detail">
+    <div class="empty" id="emptyState">
+      <h1>Choose a citizen to start</h1>
+      <p>Sahayak reads the citizen's documents, checks eligibility, then guides them through the portal in their language. Nothing is submitted without their yes, and nothing leaves this computer.</p>
+    </div>
+    <div id="citizen" hidden>
+      <div class="citizen-head">
+        <div><h1 id="cName"></h1><p id="cMeta" class="muted"></p></div>
+        <button id="forgetBtn" class="danger">Forget this citizen</button>
+      </div>
+
+      <section class="card start">
+        <h2>Help with a form</h2>
+        <div class="start-row">
+          <label>Speak in <select id="sessionLang"><option value="hi">हिंदी</option><option value="ta">தமிழ்</option><option value="en">English</option></select></label>
+          <button data-portal="/portals/scholarship/step1.html" data-service="scholarship">Student scholarship</button>
+          <button data-portal="/portals/pension/index.html" data-service="old_age_pension">Old-age pension</button>
+          <button data-portal="/portals/ration/index.html" data-service="ration_card">Ration card <span class="pill">new form</span></button>
+        </div>
+        <p class="muted small" id="sessionInfo"></p>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <div class="row"><h2>Checks before applying</h2>
+            <select id="previewService"><option value="scholarship">Student scholarship</option><option value="old_age_pension">Old-age pension</option><option value="ration_card">Ration card</option></select></div>
+          <div id="flags"></div>
+          <h3>What Sahayak knows <span class="muted small">(and from which document)</span></h3>
+          <table class="facts"><tbody id="facts"></tbody></table>
+        </div>
+        <div class="card">
+          <h2>Documents</h2>
+          <ul id="docs" class="docs"></ul>
+          <form id="addDoc" class="adddoc">
+            <h3>Add a document</h3>
+            <label>Type <select name="type" id="docType"></select></label>
+            <div id="docFields"></div>
+            <label>Issued on <input name="issued_on" placeholder="DD/MM/YYYY"></label>
+            <div class="actions">
+              <label class="ghost file">Read from photo <input type="file" id="docPhoto" accept="image/*" hidden></label>
+              <button type="submit">Save document</button>
+            </div>
+            <p class="msg" id="docMsg"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row"><h2>Audit log</h2><span class="muted small">Personal numbers are masked. Kept on this computer.</span></div>
+        <ol id="audit" class="audit"></ol>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="console.js"></script>
+</body>
+</html>

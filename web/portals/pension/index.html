@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Age Pension Application · Practice Portal</title>
+<link rel="stylesheet" href="../portal.css">
+</head>
+<body>
+<div class="practice-banner">Practice portal for training only. Not a government website. Use sample data only.</div>
+<header class="portal"><h1>वृद्धावस्था पेंशन आवेदन / Old Age Pension Application</h1><p>Practice portal · single page</p></header>
+<main>
+  <form id="pensionForm" novalidate autocomplete="off">
+    <h2>Applicant Information</h2>
+    <div class="grid">
+      <div class="field wide"><label for="applicant_name" class="req">NAME OF APPLICANT (IN CAPITAL LETTERS)</label><input type="text" id="applicant_name" name="applicant_name" pattern="[A-Z ]+" maxlength="50" required data-msg="Use capital letters only."><span class="error"></span></div>
+      <div class="field"><label for="dob_text" class="req">Date of Birth</label><input type="text" id="dob_text" name="dob_text" placeholder="DD-MM-YYYY" pattern="[0-9]{2}-[0-9]{2}-[0-9]{4}" maxlength="10" required><span class="error"></span></div>
+      <div class="field"><span class="lbl req" id="sexLabel">Gender / लिंग</span>
+        <div class="radios" role="radiogroup" aria-labelledby="sexLabel">
+          <label><input type="radio" name="sex" value="F" required> Female / महिला</label>
+          <label><input type="radio" name="sex" value="M"> Male / पुरुष</label>
+          <label><input type="radio" name="sex" value="T"> Transgender / ट्रांसजेंडर</label>
+        </div><span class="error"></span></div>
+      <div class="field wide"><span class="lbl req" id="aadLabel">Aadhaar No. / आधार संख्या</span>
+        <div class="split" role="group" aria-labelledby="aadLabel">
+          <input type="text" id="aad1" name="aad1" maxlength="4" inputmode="numeric" aria-label="Aadhaar part 1" required>
+          <input type="text" id="aad2" name="aad2" maxlength="4" inputmode="numeric" aria-label="Aadhaar part 2" required>
+          <input type="text" id="aad3" name="aad3" maxlength="4" inputmode="numeric" aria-label="Aadhaar part 3" required>
+        </div><span class="error"></span></div>
+      <div class="field"><label for="mobile_no" class="req">Mobile No.</label><input type="tel" id="mobile_no" name="mobile_no" maxlength="10" required><span class="error"></span></div>
+      <div class="field"><label for="otp">OTP <span class="hint">(sent to mobile)</span></label>
+        <div class="captcha"><input type="text" id="otp" name="otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code"><button type="button" id="sendOtp" class="secondary small">Send OTP</button></div><span class="error"></span></div>
+      <div class="field wide"><label for="addr" class="req">Residential Address</label><textarea id="addr" name="addr" maxlength="200" required></textarea><span class="error"></span></div>
+      <div class="field"><label for="district_name" class="req">District</label><input type="text" id="district_name" name="district_name" required><span class="error"></span></div>
+      <div class="field"><label for="state_code" class="req">State / राज्य</label><select id="state_code" name="state_code" required><option value="">चुनें / Select</option></select><span class="error"></span></div>
+      <div class="field"><label for="annual_income" class="req">Annual Income (Rs.)</label><input type="text" id="annual_income" name="annual_income" inputmode="numeric" required><span class="error"></span></div>
+    </div>
+    <h2 style="margin-top:22px">Bank Details</h2>
+    <div class="grid">
+      <div class="field"><label for="bank_acc" class="req">Bank A/c No.</label><input type="text" id="bank_acc" name="bank_acc" maxlength="18" required><span class="error"></span></div>
+      <div class="field"><label for="bank_ifsc" class="req">IFSC</label><input type="text" id="bank_ifsc" name="bank_ifsc" maxlength="11" required><span class="error"></span></div>
+      <div class="field wide"><label for="bank_holder" class="req">Name in Bank Account</label><input type="text" id="bank_holder" name="bank_holder" maxlength="60" required><span class="error"></span></div>
+      <div class="field wide"><label class="declare"><input type="checkbox" id="declaration" name="declaration" required> मैं घोषणा करता/करती हूँ कि दी गई जानकारी सही है। / I declare that the details are correct.</label><span class="error"></span></div>
+    </div>
+    <div class="actions"><button type="submit" id="apply" class="primary">Submit Application</button></div>
+  </form>
+  <div class="success"><h2>आवेदन जमा हुआ / Application submitted</h2><p>Reference number</p><p class="ref"></p><p class="note">This is a practice portal. Nothing was sent anywhere.</p></div>
+</main>
+<script src="../states.js"></script>
+<script src="../portal.js"></script>
+<script>
+  fillStates(document.getElementById("state_code"), "bilingual");
+  document.getElementById("sendOtp").addEventListener("click", () => {
+    const m = document.getElementById("mobile_no").value;
+    const err = document.getElementById("otp").closest(".field").querySelector(".error");
+    err.style.color = /^[6-9][0-9]{9}$/.test(m) ? "#1b6b3a" : "";
+    err.textContent = /^[6-9][0-9]{9}$/.test(m) ? "Practice OTP: 123456" : "Enter a valid mobile number first.";
+  });
+  const form = document.getElementById("pensionForm");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const otp = document.getElementById("otp"); const err = otp.closest(".field").querySelector(".error");
+    const okOtp = otp.value === "123456"; if (!okOtp) { err.style.color = ""; err.textContent = "Enter the OTP (practice OTP is 123456)."; }
+    if (Portal.validate(form) && okOtp) Portal.succeed("PEN");
+  });
+</script>
+<script src="/overlay/sahayak.js"></script>
+</body>
+</html>

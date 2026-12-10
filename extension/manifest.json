@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Sahayak overlay",
+  "version": "1.0.0",
+  "description": "Screen-aware guide for government portals. Talks only to the Sahayak server on this computer or LAN.",
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["config.js", "sahayak.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"]
+}

@@ -1,0 +1,297 @@
+# Everything Sahayak says, in each language. {placeholders} are filled at runtime.
+# Phrases avoid gendered first-person verb forms in Hindi where possible.
+
+greet:
+  en: "Namaste! I am Sahayak. Let's fill the {service} form together. I will explain every step, and nothing is submitted without your yes."
+  hi: "नमस्ते! मैं सहायक हूँ। चलिए, {service} का फ़ॉर्म साथ में भरते हैं। हर कदम समझाया जाएगा, और आपकी हाँ के बिना कुछ भी जमा नहीं होगा।"
+  ta: "வணக்கம்! நான் சகாயக். {service} படிவத்தை சேர்ந்து நிரப்புவோம். ஒவ்வொரு படியையும் விளக்குவேன், உங்கள் ஒப்புதல் இல்லாமல் எதுவும் சமர்ப்பிக்கப்படாது."
+group_confirm:
+  en: "From your {doc}, I will fill: {items}. Shall I fill these?"
+  hi: "{doc} से यह जानकारी भरी जाएगी: {items}। भर दूँ?"
+  ta: "{doc} ஆவணத்திலிருந்து இவற்றை நிரப்புவேன்: {items}. நிரப்பலாமா?"
+field_confirm:
+  en: "{label}: {value}. {explain} Shall I fill this?"
+  hi: "{label}: {value}। {explain} भर दूँ?"
+  ta: "{label}: {value}. {explain} நிரப்பலாமா?"
+ask_value:
+  en: "I don't have the {label}. {explain} Please tell me."
+  hi: "{label} की जानकारी नहीं है। {explain} कृपया बताइए।"
+  ta: "{label} என்னிடம் இல்லை. {explain} தயவுசெய்து சொல்லுங்கள்."
+ask_correction:
+  en: "Okay. Please tell me the correct {label}."
+  hi: "ठीक है। सही {label} बताइए।"
+  ta: "சரி. சரியான {label} சொல்லுங்கள்."
+filled:
+  en: "Done."
+  hi: "भर दिया।"
+  ta: "நிரப்பிவிட்டேன்."
+skipped:
+  en: "Skipped {label}. You can fill it yourself later."
+  hi: "{label} छोड़ दिया। बाद में आप खुद भर सकते हैं।"
+  ta: "{label} தவிர்க்கப்பட்டது. பின்னர் நீங்களே நிரப்பலாம்."
+user_only_field:
+  en: "{label}: {explain} Please do this yourself. Say 'done' when finished."
+  hi: "{label}: {explain} यह काम आप खुद करें। हो जाए तो 'हो गया' बोलिए।"
+  ta: "{label}: {explain} இதை நீங்களே செய்யுங்கள். முடிந்ததும் 'முடிந்தது' என்று சொல்லுங்கள்."
+never_field:
+  en: "{label}: {explain}"
+  hi: "{label}: {explain}"
+  ta: "{label}: {explain}"
+next_page:
+  en: "This page is complete. Shall I go to the next page?"
+  hi: "यह पेज पूरा हो गया। अगले पेज पर चलें?"
+  ta: "இந்தப் பக்கம் முடிந்தது. அடுத்த பக்கத்திற்குச் செல்லலாமா?"
+submit_ready:
+  en: "Everything is filled. Please check the form once. When you are ready, press '{button}' yourself."
+  hi: "सब भर गया है। एक बार फ़ॉर्म जाँच लीजिए। तैयार हों तो '{button}' बटन खुद दबाइए।"
+  ta: "எல்லாம் நிரப்பப்பட்டது. படிவத்தை ஒருமுறை சரிபாருங்கள். தயாரானதும் '{button}' பொத்தானை நீங்களே அழுத்துங்கள்."
+submit_ready_with_skips:
+  en: "I filled what I could. {count} item(s) still need you: {items}. Then check the form and press '{button}' yourself."
+  hi: "जो भरा जा सकता था, भर दिया। {count} चीज़ें अभी आपको भरनी हैं: {items}। फिर फ़ॉर्म जाँचकर '{button}' बटन खुद दबाइए।"
+  ta: "என்னால் முடிந்ததை நிரப்பினேன். இன்னும் {count} விவரங்களை நீங்கள் நிரப்ப வேண்டும்: {items}. பிறகு படிவத்தைச் சரிபார்த்து '{button}' பொத்தானை நீங்களே அழுத்துங்கள்."
+submitted:
+  en: "Submitted. Well done! Please note your reference number: {ref}"
+  hi: "जमा हो गया। बहुत बढ़िया! अपना संदर्भ नंबर लिख लीजिए: {ref}"
+  ta: "சமர்ப்பிக்கப்பட்டது. நன்று! உங்கள் குறிப்பு எண்ணைக் குறித்துக் கொள்ளுங்கள்: {ref}"
+submitted_noref:
+  en: "Submitted. Well done!"
+  hi: "जमा हो गया। बहुत बढ़िया!"
+  ta: "சமர்ப்பிக்கப்பட்டது. நன்று!"
+flag_intro:
+  en: "Wait, there is a problem: {reason}"
+  hi: "रुकिए, एक दिक्कत है: {reason}"
+  ta: "ஒரு நிமிடம், ஒரு பிரச்சனை: {reason}"
+warn_intro:
+  en: "Please note: {reason}"
+  hi: "ध्यान दीजिए: {reason}"
+  ta: "கவனிக்கவும்: {reason}"
+continue_anyway:
+  en: "{reason} Do you still want to continue?"
+  hi: "{reason} क्या आप फिर भी आगे बढ़ना चाहते हैं?"
+  ta: "{reason} இருந்தும் தொடர வேண்டுமா?"
+not_understood:
+  en: "Sorry, I didn't understand. Please say yes or no."
+  hi: "माफ़ कीजिए, समझ नहीं आया। कृपया हाँ या नहीं बोलिए।"
+  ta: "மன்னிக்கவும், புரியவில்லை. ஆம் அல்லது இல்லை என்று சொல்லுங்கள்."
+operator_help:
+  en: "This step is not working. Let the operator help with {label}."
+  hi: "इस कदम में दिक्कत आ रही है। {label} के लिए ऑपरेटर की मदद लीजिए।"
+  ta: "இந்தப் படியில் சிரமம் உள்ளது. {label}-க்கு ஆப்பரேட்டரின் உதவியைப் பெறுங்கள்."
+stopped:
+  en: "Stopped. Nothing more will be filled. Say 'continue' when you are ready."
+  hi: "रोक दिया। अब कुछ नहीं भरा जाएगा। तैयार हों तो 'आगे बढ़ो' बोलिए।"
+  ta: "நிறுத்தப்பட்டது. இனி எதுவும் நிரப்பப்படாது. தயாரானதும் 'தொடரு' என்று சொல்லுங்கள்."
+unknown_page:
+  en: "I haven't seen this form before. I have read it and guessed what each box means. The operator needs to check this once."
+  hi: "यह फ़ॉर्म पहली बार देखा है। हर खाने का मतलब पढ़कर अंदाज़ा लगाया गया है। ऑपरेटर एक बार इसकी जाँच कर लें।"
+  ta: "இந்தப் படிவத்தை முதல் முறை பார்க்கிறேன். ஒவ்வொரு பெட்டியின் பொருளையும் ஊகித்துள்ளேன். ஆப்பரேட்டர் ஒருமுறை சரிபார்க்க வேண்டும்."
+map_saved:
+  en: "Thank you. I will remember this form for everyone."
+  hi: "धन्यवाद। यह फ़ॉर्म अब सबके लिए याद रहेगा।"
+  ta: "நன்றி. இந்தப் படிவத்தை இனி அனைவருக்கும் நினைவில் வைத்திருப்பேன்."
+overwrite:
+  en: "{label} already has '{old}'. Your document says '{new}'. Shall I replace it?"
+  hi: "{label} में पहले से '{old}' भरा है। आपके दस्तावेज़ में '{new}' है। बदल दूँ?"
+  ta: "{label}-இல் ஏற்கனவே '{old}' உள்ளது. உங்கள் ஆவணத்தில் '{new}' உள்ளது. மாற்றலாமா?"
+name_mismatch:
+  en: "Your Aadhaar says '{doc}', but you said '{said}'. Different spellings get applications rejected. Shall I use the Aadhaar spelling?"
+  hi: "आधार पर '{doc}' लिखा है, पर आपने '{said}' बताया। अलग स्पेलिंग से आवेदन रद्द हो सकता है। आधार वाली स्पेलिंग रखें?"
+  ta: "ஆதாரில் '{doc}' என்று உள்ளது, நீங்கள் '{said}' என்றீர்கள். எழுத்து மாறினால் விண்ணப்பம் நிராகரிக்கப்படலாம். ஆதாரில் உள்ளபடியே வைக்கலாமா?"
+name_transliterated:
+  en: "You said '{said}'. In English letters I will write '{doc}'. Is that right?"
+  hi: "आपने '{said}' बताया। अंग्रेज़ी अक्षरों में इसे '{doc}' लिखा जाएगा। ठीक है?"
+  ta: "நீங்கள் '{said}' என்றீர்கள். ஆங்கில எழுத்துகளில் இதை '{doc}' என்று எழுதுவேன். சரியா?"
+invalid_value:
+  en: "That doesn't look right: {reason} Please say it again."
+  hi: "यह सही नहीं लग रहा: {reason} कृपया दोबारा बताइए।"
+  ta: "இது சரியாகத் தெரியவில்லை: {reason} மீண்டும் சொல்லுங்கள்."
+fill_failed:
+  en: "I couldn't fill {label}. Please type it yourself, then say 'done'."
+  hi: "{label} भरा नहीं जा सका। कृपया खुद टाइप कीजिए, फिर 'हो गया' बोलिए।"
+  ta: "{label} நிரப்ப முடியவில்லை. நீங்களே தட்டச்சு செய்து 'முடிந்தது' என்று சொல்லுங்கள்."
+option_missing:
+  en: "The list for {label} doesn't have '{value}'. Please choose the right option yourself, then say 'done'."
+  hi: "{label} की सूची में '{value}' नहीं है। सही विकल्प खुद चुनिए, फिर 'हो गया' बोलिए।"
+  ta: "{label} பட்டியலில் '{value}' இல்லை. சரியானதை நீங்களே தேர்ந்தெடுத்து 'முடிந்தது' என்று சொல்லுங்கள்."
+page_changed:
+  en: "The page changed. Looking at it again."
+  hi: "पेज बदल गया है, दोबारा देखा जा रहा है।"
+  ta: "பக்கம் மாறிவிட்டது. மீண்டும் பார்க்கிறேன்."
+lang_switched:
+  en: "Okay, I will speak in English."
+  hi: "ठीक है, अब हिंदी में बात करेंगे।"
+  ta: "சரி, இனி தமிழில் பேசுவேன்."
+masked_aadhaar:
+  en: "ending in {last4}"
+  hi: "जिसके आख़िरी अंक {last4} हैं"
+  ta: "கடைசி இலக்கங்கள் {last4}"
+masked_account:
+  en: "account ending in {last4}"
+  hi: "खाता जिसके आख़िरी अंक {last4} हैं"
+  ta: "கடைசி இலக்கங்கள் {last4} கொண்ட கணக்கு"
+point_next:
+  en: "Opening the next page."
+  hi: "अगला पेज खोला जा रहा है।"
+  ta: "அடுத்த பக்கத்தைத் திறக்கிறேன்."
+no_applicant:
+  en: "Please choose a citizen in the operator console first."
+  hi: "पहले ऑपरेटर कंसोल में नागरिक चुनिए।"
+  ta: "முதலில் ஆப்பரேட்டர் கன்சோலில் ஒரு குடிமகனைத் தேர்ந்தெடுங்கள்."
+waiting_user:
+  en: "Waiting for you. Say 'done' when finished, or 'skip'."
+  hi: "आपका इंतज़ार है। हो जाए तो 'हो गया' बोलिए, या 'छोड़ो'।"
+  ta: "உங்களுக்காகக் காத்திருக்கிறேன். முடிந்ததும் 'முடிந்தது' அல்லது 'தவிர்' என்று சொல்லுங்கள்."
+nothing_to_fill:
+  en: "There is nothing for me to fill on this page."
+  hi: "इस पेज पर भरने लायक कुछ नहीं है।"
+  ta: "இந்தப் பக்கத்தில் நான் நிரப்ப வேண்டியது எதுவும் இல்லை."
+injection_ignored:
+  en: "This page contains hidden instructions. I ignored them."
+  hi: "इस पेज पर छिपे हुए निर्देश हैं। उन्हें अनदेखा किया गया।"
+  ta: "இந்தப் பக்கத்தில் மறைந்த அறிவுறுத்தல்கள் உள்ளன. அவற்றைப் புறக்கணித்தேன்."
+item_join:
+  en: ", "
+  hi: ", "
+  ta: ", "
+
+# Rule messages (flags)
+cert_expired:
+  en: "Your {doc} is more than {months} months old. This scheme needs one issued in the last {limit} months."
+  hi: "{doc} {months} महीने से ज़्यादा पुराना है। इस योजना के लिए पिछले {limit} महीनों में बना होना चाहिए।"
+  ta: "உங்கள் {doc} {months} மாதங்களுக்கும் மேல் பழையது. இந்தத் திட்டத்திற்கு கடந்த {limit} மாதங்களுக்குள் பெற்றது தேவை."
+doc_missing:
+  en: "The {doc} is missing. This form needs it."
+  hi: "{doc} नहीं है। इस फ़ॉर्म के लिए यह ज़रूरी है।"
+  ta: "{doc} இல்லை. இந்தப் படிவத்திற்கு இது தேவை."
+income_over:
+  en: "Family income is {value}, above this scheme's limit of {limit}."
+  hi: "परिवार की आय {value} है, जो इस योजना की सीमा {limit} से ज़्यादा है।"
+  ta: "குடும்ப வருமானம் {value}, இது இந்தத் திட்டத்தின் வரம்பு {limit}-ஐ விட அதிகம்."
+age_below:
+  en: "Age is {value}; this scheme needs at least {limit}."
+  hi: "उम्र {value} साल है; इस योजना के लिए कम से कम {limit} साल चाहिए।"
+  ta: "வயது {value}; இந்தத் திட்டத்திற்கு குறைந்தது {limit} வயது தேவை."
+age_above:
+  en: "Age is {value}; this scheme allows up to {limit}."
+  hi: "उम्र {value} साल है; इस योजना में अधिकतम {limit} साल तक की अनुमति है।"
+  ta: "வயது {value}; இந்தத் திட்டத்தில் அதிகபட்சம் {limit} வயது வரை."
+marks_below:
+  en: "Marks are {value}%; this scheme needs at least {limit}%."
+  hi: "अंक {value}% हैं; इस योजना के लिए कम से कम {limit}% चाहिए।"
+  ta: "மதிப்பெண் {value}%; இந்தத் திட்டத்திற்கு குறைந்தது {limit}% தேவை."
+rule_unknown:
+  en: "I can't check '{label}' because it is missing."
+  hi: "'{label}' की जानकारी नहीं है, इसलिए जाँच नहीं हो सकी।"
+  ta: "'{label}' இல்லாததால் சரிபார்க்க முடியவில்லை."
+name_conflict:
+  en: "The name on your {doc_b} ('{b}') is different from your Aadhaar ('{a}')."
+  hi: "{doc_b} पर नाम ('{b}') आधार ('{a}') से अलग है।"
+  ta: "{doc_b} ஆவணத்தில் உள்ள பெயர் ('{b}') ஆதாரில் உள்ளதிலிருந்து ('{a}') வேறுபடுகிறது."
+name_spelling:
+  en: "The name on your {doc_b} ('{b}') is spelled differently from your Aadhaar ('{a}'). Offices often reject this."
+  hi: "{doc_b} पर नाम की स्पेलिंग ('{b}') आधार ('{a}') से अलग है। दफ़्तर अक्सर इसे रद्द कर देते हैं।"
+  ta: "{doc_b} ஆவணத்தில் பெயரின் எழுத்துக்கள் ('{b}') ஆதாரிலிருந்து ('{a}') வேறுபடுகின்றன. அலுவலகங்கள் இதை அடிக்கடி நிராகரிக்கின்றன."
+name_initials:
+  en: "Your {doc_b} uses a short form of your name ('{b}'). Some offices reject this. Getting it updated to match your Aadhaar ('{a}') is safer."
+  hi: "{doc_b} पर नाम छोटा लिखा है ('{b}')। कुछ दफ़्तर इसे नहीं मानते। आधार ('{a}') जैसा करवाना बेहतर है।"
+  ta: "{doc_b} ஆவணத்தில் பெயர் சுருக்கமாக உள்ளது ('{b}'). சில அலுவலகங்கள் இதை ஏற்பதில்லை. ஆதாரில் உள்ளபடி ('{a}') மாற்றுவது நல்லது."
+value_conflict:
+  en: "Your {doc_a} and {doc_b} disagree on {label}: '{a}' and '{b}'."
+  hi: "{label} पर {doc_a} और {doc_b} में अलग-अलग जानकारी है: '{a}' और '{b}'।"
+  ta: "{label} பற்றி {doc_a}, {doc_b} ஆகிய ஆவணங்கள் வேறுபடுகின்றன: '{a}' மற்றும் '{b}'."
+invalid_aadhaar:
+  en: "This Aadhaar number is not valid; the check digit doesn't match."
+  hi: "यह आधार नंबर सही नहीं है; जाँच अंक मेल नहीं खाता।"
+  ta: "இந்த ஆதார் எண் செல்லாது; சரிபார்ப்பு இலக்கம் பொருந்தவில்லை."
+invalid_mobile:
+  en: "A mobile number has 10 digits and starts with 6, 7, 8 or 9."
+  hi: "मोबाइल नंबर 10 अंकों का होता है और 6, 7, 8 या 9 से शुरू होता है।"
+  ta: "கைபேசி எண் 10 இலக்கங்கள் கொண்டது, 6, 7, 8 அல்லது 9-இல் தொடங்கும்."
+invalid_ifsc:
+  en: "An IFSC code has 11 characters: 4 letters, then 0, then 6 letters or digits."
+  hi: "आईएफएससी कोड में 11 अक्षर होते हैं: 4 अक्षर, फिर 0, फिर 6 अक्षर या अंक।"
+  ta: "IFSC குறியீட்டில் 11 எழுத்துகள்: 4 எழுத்துகள், பிறகு 0, பிறகு 6 எழுத்துகள் அல்லது எண்கள்."
+invalid_pin:
+  en: "A PIN code has 6 digits and doesn't start with 0."
+  hi: "पिन कोड 6 अंकों का होता है और 0 से शुरू नहीं होता।"
+  ta: "PIN குறியீடு 6 இலக்கங்கள், 0-இல் தொடங்காது."
+invalid_date:
+  en: "I couldn't understand that date. Please say it like 15 08 1990."
+  hi: "तारीख समझ नहीं आई। ऐसे बोलिए: 15 08 1990।"
+  ta: "தேதி புரியவில்லை. இப்படிச் சொல்லுங்கள்: 15 08 1990."
+future_date:
+  en: "That date is in the future."
+  hi: "यह तारीख भविष्य की है।"
+  ta: "இந்தத் தேதி எதிர்காலத்தில் உள்ளது."
+implausible_date:
+  en: "That date is more than 120 years ago."
+  hi: "यह तारीख 120 साल से भी पुरानी है।"
+  ta: "இந்தத் தேதி 120 ஆண்டுகளுக்கு முந்தையது."
+invalid_account:
+  en: "A bank account number has 9 to 18 digits."
+  hi: "बैंक खाता नंबर 9 से 18 अंकों का होता है।"
+  ta: "வங்கிக் கணக்கு எண் 9 முதல் 18 இலக்கங்கள்."
+invalid_name:
+  en: "A name should have only letters, spaces and dots."
+  hi: "नाम में सिर्फ़ अक्षर, स्पेस और बिंदु होने चाहिए।"
+  ta: "பெயரில் எழுத்துகள், இடைவெளி, புள்ளி மட்டுமே இருக்க வேண்டும்."
+invalid_number:
+  en: "Please say a number."
+  hi: "कृपया एक संख्या बताइए।"
+  ta: "ஒரு எண்ணைச் சொல்லுங்கள்."
+invalid_percentage:
+  en: "A percentage must be between 0 and 100."
+  hi: "प्रतिशत 0 से 100 के बीच होना चाहिए।"
+  ta: "சதவீதம் 0 முதல் 100 வரை இருக்க வேண்டும்."
+invalid_pan:
+  en: "A PAN has 10 characters: 5 letters, 4 digits, then 1 letter."
+  hi: "पैन में 10 अक्षर होते हैं: 5 अक्षर, 4 अंक, फिर 1 अक्षर।"
+  ta: "PAN-இல் 10 எழுத்துகள்: 5 எழுத்துகள், 4 எண்கள், பிறகு 1 எழுத்து."
+invalid_email:
+  en: "That doesn't look like an email address."
+  hi: "यह ईमेल पता सही नहीं लग रहा।"
+  ta: "இது மின்னஞ்சல் முகவரி போலத் தெரியவில்லை."
+invalid_household:
+  en: "The number of family members must be between 1 and 30."
+  hi: "परिवार के सदस्यों की संख्या 1 से 30 के बीच होनी चाहिए।"
+  ta: "குடும்ப உறுப்பினர்களின் எண்ணிக்கை 1 முதல் 30 வரை இருக்க வேண்டும்."
+invalid_amount:
+  en: "Please say an amount in rupees, like 2 lakh 50 thousand."
+  hi: "कृपया रुपये में रकम बताइए, जैसे 2 लाख 50 हज़ार।"
+  ta: "ரூபாயில் தொகையைச் சொல்லுங்கள், உதாரணமாக 2 லட்சம் 50 ஆயிரம்."
+invalid_text:
+  en: "This can't be empty."
+  hi: "यह खाली नहीं हो सकता।"
+  ta: "இது காலியாக இருக்கக்கூடாது."
+too_long:
+  en: "This is longer than the form allows ({max} characters)."
+  hi: "यह फ़ॉर्म की सीमा ({max} अक्षर) से लंबा है।"
+  ta: "இது படிவம் அனுமதிக்கும் அளவை ({max} எழுத்துகள்) விட நீளம்."
+invalid_option:
+  en: "That is not one of the choices."
+  hi: "यह दिए गए विकल्पों में से नहीं है।"
+  ta: "இது கொடுக்கப்பட்ட தேர்வுகளில் ஒன்றல்ல."
+invalid_value_pattern:
+  en: "This doesn't match the format the form asks for."
+  hi: "यह फ़ॉर्म में माँगे गए प्रारूप से मेल नहीं खाता।"
+  ta: "இது படிவம் கேட்கும் வடிவத்துடன் பொருந்தவில்லை."
+ineligible_stop:
+  en: "Okay, we will stop here. The operator can suggest other schemes."
+  hi: "ठीक है, यहीं रुकते हैं। ऑपरेटर दूसरी योजनाएँ बता सकते हैं।"
+  ta: "சரி, இங்கே நிறுத்துவோம். ஆப்பரேட்டர் வேறு திட்டங்களைப் பரிந்துரைக்கலாம்."
+session_done:
+  en: "This form is finished. Thank you!"
+  hi: "यह फ़ॉर्म पूरा हो गया। धन्यवाद!"
+  ta: "இந்தப் படிவம் முடிந்தது. நன்றி!"
+left_optional:
+  en: "I left optional {label} empty."
+  hi: "वैकल्पिक {label} खाली छोड़ा गया।"
+  ta: "விருப்பமான {label} காலியாக விடப்பட்டது."
+page_not_moved:
+  en: "The page did not move ahead. Please check any boxes marked in red."
+  hi: "पेज आगे नहीं बढ़ा। लाल रंग में दिखाए गए खानों को जाँचिए।"
+  ta: "பக்கம் முன்னேறவில்லை. சிவப்பில் குறிக்கப்பட்ட பெட்டிகளைச் சரிபாருங்கள்."
+group_confirm_said:
+  en: "From the details you gave, I will fill: {items}. Shall I fill these?"
+  hi: "आपकी बताई जानकारी से ये भरे जाएंगे: {items}। भर दूँ?"
+  ta: "நீங்கள் கொடுத்த விவரங்களிலிருந்து இவற்றை நிரப்புவேன்: {items}. நிரப்பலாமா?"

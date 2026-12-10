@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Scholarship Application · Practice Portal</title>
+<link rel="stylesheet" href="../portal.css">
+</head>
+<body>
+<div class="practice-banner">Practice portal for training only. Not a government website. Use sample data only.</div>
+<header class="portal"><h1>Student Scholarship Application</h1><p>Practice portal · Step 1 of 2</p></header>
+<main>
+  <div class="steps"><span class="on">1. Applicant Details</span><span>2. Academic &amp; Bank Details</span></div>
+  <form id="step1" novalidate autocomplete="off">
+    <h2>Applicant Details</h2>
+    <div class="grid">
+      <div class="field wide"><label for="fullName" class="req">Applicant Name (as per Aadhaar)</label><input type="text" id="fullName" name="fullName" maxlength="60" required><span class="error"></span></div>
+      <div class="field"><label for="fatherName" class="req">Father's Name</label><input type="text" id="fatherName" name="fatherName" maxlength="60" required><span class="error"></span></div>
+      <div class="field"><label for="dob" class="req">Date of Birth</label><input type="date" id="dob" name="dob" required><span class="error"></span></div>
+      <div class="field"><label for="gender" class="req">Gender</label>
+        <select id="gender" name="gender" required><option value="">-- Select --</option><option value="F">Female</option><option value="M">Male</option><option value="T">Transgender</option></select><span class="error"></span></div>
+      <div class="field"><label for="category" class="req">Category</label>
+        <select id="category" name="category" required><option value="">-- Select --</option><option value="GEN">General</option><option value="OBC">OBC</option><option value="SC">SC</option><option value="ST">ST</option><option value="EWS">EWS</option></select><span class="error"></span></div>
+      <div class="field"><label for="mobile" class="req">Mobile Number</label><input type="tel" id="mobile" name="mobile" maxlength="10" pattern="[6-9][0-9]{9}" required><span class="error"></span></div>
+      <div class="field"><label for="aadhaar" class="req">Aadhaar Number</label><input type="text" id="aadhaar" name="aadhaar" maxlength="12" pattern="[0-9]{12}" inputmode="numeric" required><span class="error"></span></div>
+      <div class="field wide"><label for="address" class="req">Address</label><textarea id="address" name="address" maxlength="200" required></textarea><span class="error"></span></div>
+      <div class="field"><label for="district" class="req">District</label><input type="text" id="district" name="district" maxlength="40" required><span class="error"></span></div>
+      <div class="field"><label for="state" class="req">State</label><select id="state" name="state" required><option value="">-- Select --</option></select><span class="error"></span></div>
+      <div class="field"><label for="pin" class="req">PIN Code</label><input type="text" id="pin" name="pin" maxlength="6" pattern="[1-9][0-9]{5}" inputmode="numeric" required><span class="error"></span></div>
+    </div>
+    <div class="actions">
+      <button type="reset" id="resetBtn" class="secondary">Reset</button>
+      <button type="button" id="nextBtn" class="primary">Save &amp; Next</button>
+    </div>
+  </form>
+</main>
+<script src="../states.js"></script>
+<script src="../portal.js"></script>
+<script>
+  fillStates(document.getElementById("state"));
+  const form = document.getElementById("step1");
+  Portal.keep("practice-scholarship", form);
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    if (Portal.validate(form)) location.href = "step2.html";
+  });
+</script>
+<script src="/overlay/sahayak.js"></script>
+</body>
+</html>

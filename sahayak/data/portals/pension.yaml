@@ -1,0 +1,28 @@
+# Practice old-age pension portal (web/portals/pension). Different layout, same ontology:
+# capital-letter name field, DD-MM-YYYY text date, gender radios, Aadhaar in three boxes,
+# bilingual state list, OTP step.
+portal: practice-pension
+service: old_age_pension
+screens:
+  - id: application
+    match: {path: "/portals/pension/index.html"}
+    fields:
+      - {selector: "#applicant_name", concept: person.name}
+      - {selector: "#dob_text", concept: person.dob}
+      - {selector: "input[name=\"sex\"]", concept: person.gender}
+      - {selector: "#aad1", concept: aadhaar.number, slice: [0, 4]}
+      - {selector: "#aad2", concept: aadhaar.number, slice: [4, 8]}
+      - {selector: "#aad3", concept: aadhaar.number, slice: [8, 12]}
+      - {selector: "#mobile_no", concept: person.mobile}
+      - {selector: "#otp", concept: auth.otp}
+      - {selector: "#addr", concept: person.address}
+      - {selector: "#district_name", concept: person.district}
+      - {selector: "#state_code", concept: person.state}
+      - {selector: "#annual_income", concept: person.annual_income}
+      - {selector: "#bank_acc", concept: bank.account_number}
+      - {selector: "#bank_ifsc", concept: bank.ifsc}
+      - {selector: "#bank_holder", concept: bank.holder_name}
+      - {selector: "#declaration", concept: consent.declaration}
+    actions:
+      - {selector: "#sendOtp", kind: submit, risk: user_only}
+      - {selector: "#apply", kind: submit, risk: user_only}

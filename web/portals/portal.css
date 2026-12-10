@@ -1,0 +1,40 @@
+/* Shared look for the practice portals: plain, unbranded, deliberately "government-form" dense. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 "Segoe UI", Arial, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", sans-serif; background: #eef1f5; color: #1d2733; }
+.practice-banner { background: #fff4d6; color: #6b4a00; border-bottom: 1px solid #e6cf8a; padding: 6px 16px; font-size: 13px; text-align: center; }
+header.portal { background: #24456b; color: #fff; padding: 14px 24px; }
+header.portal h1 { margin: 0; font-size: 20px; font-weight: 600; }
+header.portal p { margin: 2px 0 0; opacity: .85; font-size: 13px; }
+main { max-width: 860px; margin: 22px auto 120px; background: #fff; border: 1px solid #d5dbe3; border-radius: 6px; padding: 22px 28px; }
+.steps { display: flex; gap: 8px; margin-bottom: 18px; font-size: 13px; }
+.steps span { padding: 4px 10px; border-radius: 12px; background: #e7ecf2; }
+.steps span.on { background: #24456b; color: #fff; }
+h2 { font-size: 17px; margin: 4px 0 16px; color: #24456b; border-bottom: 2px solid #e7ecf2; padding-bottom: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.wide { grid-column: 1 / -1; }
+label, .lbl { font-weight: 600; font-size: 13.5px; }
+.req::after { content: " *"; color: #b3261e; }
+input[type=text], input[type=tel], input[type=date], input[type=number], input[type=email], select, textarea {
+  font: inherit; padding: 8px 10px; border: 1px solid #aab4c0; border-radius: 4px; background: #fff; min-height: 38px; }
+textarea { min-height: 64px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 3px solid #9cc3f0; border-color: #24456b; }
+.radios { display: flex; gap: 16px; padding: 6px 0; }
+.radios label { font-weight: 400; }
+.split { display: flex; gap: 8px; }
+.split input { width: 80px; text-align: center; letter-spacing: 2px; }
+.captcha { display: flex; align-items: center; gap: 12px; }
+.captcha .code { font: italic 700 22px/1 Georgia, serif; letter-spacing: 6px; padding: 6px 14px; background: repeating-linear-gradient(45deg,#dfe6ee,#dfe6ee 4px,#f3f6f9 4px,#f3f6f9 8px); color: #3b4a5a; user-select: none; text-decoration: line-through; }
+.declare { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; background: #f6f8fb; padding: 10px; border-radius: 4px; }
+.actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 22px; }
+button { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 4px; border: 1px solid #24456b; cursor: pointer; }
+button.primary { background: #24456b; color: #fff; }
+button.secondary { background: #fff; color: #24456b; }
+button.small { padding: 6px 12px; font-size: 13px; }
+.error { color: #b3261e; font-size: 12.5px; min-height: 1em; }
+.success { display: none; text-align: center; padding: 30px 10px; }
+.success h2 { border: 0; color: #1b6b3a; }
+.success .ref { font: 700 22px/1.4 monospace; background: #eaf6ee; display: inline-block; padding: 8px 18px; border-radius: 6px; }
+.note { font-size: 12.5px; color: #55606d; }
+.hint { font-weight: 400; color: #55606d; font-size: 12px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } main { margin: 10px; padding: 16px; } }

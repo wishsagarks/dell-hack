@@ -1,0 +1,441 @@
+# Sahayak citizen-services ontology.
+#
+# Concepts are language-neutral. Each has a value type, a format rule, labels and
+# plain-language explanations per language, and synonyms the mapper uses to
+# recognise the concept on a portal it has never seen.
+#
+# handling:
+#   agent      - the agent may fill it after the person confirms
+#   sensitive  - the agent may fill it, but never reads the full value aloud
+#   user_only  - only the person may act (OTP, CAPTCHA, consent, uploads)
+#   never      - nobody touches it through Sahayak (passwords)
+
+languages: [en, hi, ta]
+
+concepts:
+  person.name:
+    type: text
+    format: name
+    handling: agent
+    labels: {en: "Applicant's name", hi: "आवेदक का नाम", ta: "விண்ணப்பதாரர் பெயர்"}
+    explain:
+      en: "Your full name, spelled exactly as on your Aadhaar card. A different spelling is a common reason for rejection."
+      hi: "आपका पूरा नाम, बिल्कुल वैसा ही जैसा आधार कार्ड पर लिखा है। अलग स्पेलिंग होने पर आवेदन अक्सर रद्द हो जाता है।"
+      ta: "உங்கள் முழுப் பெயர், ஆதார் அட்டையில் உள்ளபடியே. எழுத்துக்கள் மாறினால் விண்ணப்பம் நிராகரிக்கப்படலாம்."
+    synonyms:
+      en: ["name", "applicant name", "applicant's name", "full name", "candidate name", "name of applicant", "name of the applicant", "head of family name", "name of head of family", "beneficiary name", "student name"]
+      hi: ["नाम", "आवेदक का नाम", "मुखिया का नाम", "लाभार्थी का नाम", "छात्र का नाम", "पूरा नाम"]
+      ta: ["பெயர்", "விண்ணப்பதாரர் பெயர்", "குடும்பத் தலைவர் பெயர்", "முழுப் பெயர்"]
+    avoid: ["father", "mother", "husband", "spouse", "guardian", "bank", "holder", "institution", "school", "college", "institute", "पिता", "पति", "माता", "बैंक", "खाताधारक", "தந்தை", "கணவர்", "வங்கி"]
+
+  person.father_name:
+    type: text
+    format: name
+    handling: agent
+    labels: {en: "Father's name", hi: "पिता का नाम", ta: "தந்தையின் பெயர்"}
+    explain:
+      en: "Your father's full name."
+      hi: "आपके पिता का पूरा नाम।"
+      ta: "உங்கள் தந்தையின் முழுப் பெயர்."
+    synonyms:
+      en: ["father name", "father's name", "fathers name", "father/husband name", "father or husband name", "guardian name", "father's / husband's name"]
+      hi: ["पिता का नाम", "पिता/पति का नाम", "पिता या पति का नाम", "अभिभावक का नाम"]
+      ta: ["தந்தை பெயர்", "தந்தையின் பெயர்", "தந்தை/கணவர் பெயர்"]
+
+  person.dob:
+    type: date
+    format: past_date
+    handling: agent
+    labels: {en: "Date of birth", hi: "जन्म तिथि", ta: "பிறந்த தேதி"}
+    explain:
+      en: "The date you were born, as on your Aadhaar."
+      hi: "आपकी जन्म की तारीख, जैसी आधार पर है।"
+      ta: "ஆதாரில் உள்ளபடி உங்கள் பிறந்த தேதி."
+    synonyms:
+      en: ["dob", "date of birth", "birth date", "d.o.b", "d o b", "birthdate"]
+      hi: ["जन्म तिथि", "जन्म तारीख", "जन्मतिथि", "जन्म दिनांक"]
+      ta: ["பிறந்த தேதி", "பிறந்த நாள்"]
+
+  person.gender:
+    type: enum
+    enum: gender
+    handling: agent
+    labels: {en: "Gender", hi: "लिंग", ta: "பாலினம்"}
+    explain:
+      en: "Whether you are female, male or transgender."
+      hi: "आप महिला, पुरुष या ट्रांसजेंडर हैं।"
+      ta: "நீங்கள் பெண், ஆண் அல்லது திருநங்கை."
+    synonyms:
+      en: ["gender", "sex"]
+      hi: ["लिंग"]
+      ta: ["பாலினம்"]
+
+  person.mobile:
+    type: digits
+    format: mobile
+    handling: agent
+    labels: {en: "Mobile number", hi: "मोबाइल नंबर", ta: "கைபேசி எண்"}
+    explain:
+      en: "A 10-digit mobile number. Updates and OTPs about your application will come here."
+      hi: "10 अंकों का मोबाइल नंबर। आवेदन की जानकारी और ओटीपी इसी पर आएंगे।"
+      ta: "10 இலக்க கைபேசி எண். விண்ணப்பம் பற்றிய தகவலும் OTP-யும் இதற்கு வரும்."
+    synonyms:
+      en: ["mobile", "mobile no", "mobile number", "phone", "phone number", "contact number", "contact no", "cell", "mobile no."]
+      hi: ["मोबाइल", "मोबाइल नंबर", "मोबाइल संख्या", "फ़ोन नंबर", "फोन नंबर", "संपर्क नंबर"]
+      ta: ["கைபேசி", "கைபேசி எண்", "தொலைபேசி எண்", "மொபைல் எண்"]
+
+  person.email:
+    type: text
+    format: email
+    handling: agent
+    labels: {en: "Email", hi: "ईमेल", ta: "மின்னஞ்சல்"}
+    explain:
+      en: "Your email address, if you have one. You can leave it empty if it is optional."
+      hi: "आपका ईमेल पता, अगर है तो। ज़रूरी न हो तो खाली छोड़ सकते हैं।"
+      ta: "உங்கள் மின்னஞ்சல் முகவரி, இருந்தால். கட்டாயமில்லை என்றால் காலியாக விடலாம்."
+    synonyms:
+      en: ["email", "e-mail", "email id", "email address", "mail id"]
+      hi: ["ईमेल", "ई-मेल"]
+      ta: ["மின்னஞ்சல்"]
+
+  person.category:
+    type: enum
+    enum: category
+    handling: agent
+    labels: {en: "Social category", hi: "सामाजिक वर्ग", ta: "சமூகப் பிரிவு"}
+    explain:
+      en: "Your caste category as on your caste certificate: General, OBC, SC, ST or EWS."
+      hi: "जाति प्रमाण पत्र के अनुसार आपका वर्ग: सामान्य, ओबीसी, एससी, एसटी या ईडब्ल्यूएस।"
+      ta: "சாதிச் சான்றிதழில் உள்ளபடி உங்கள் பிரிவு: பொது, OBC, SC, ST அல்லது EWS."
+    synonyms:
+      en: ["category", "caste category", "social category", "caste", "community"]
+      hi: ["वर्ग", "श्रेणी", "जाति", "सामाजिक वर्ग"]
+      ta: ["பிரிவு", "சாதி", "சமூகப் பிரிவு"]
+
+  person.address:
+    type: text
+    format: address
+    handling: agent
+    labels: {en: "Address", hi: "पता", ta: "முகவரி"}
+    explain:
+      en: "Your home address, as on your Aadhaar."
+      hi: "आपके घर का पता, जैसा आधार पर है।"
+      ta: "ஆதாரில் உள்ளபடி உங்கள் வீட்டு முகவரி."
+    synonyms:
+      en: ["address", "permanent address", "residential address", "full address", "postal address", "house address"]
+      hi: ["पता", "स्थायी पता", "पूरा पता", "निवास का पता"]
+      ta: ["முகவரி", "நிரந்தர முகவரி"]
+    avoid: ["email", "e-mail", "ईमेल", "மின்னஞ்சல்", "institution", "college"]
+
+  person.district:
+    type: text
+    format: place
+    handling: agent
+    labels: {en: "District", hi: "ज़िला", ta: "மாவட்டம்"}
+    explain:
+      en: "The district where you live."
+      hi: "वह ज़िला जहाँ आप रहते हैं।"
+      ta: "நீங்கள் வசிக்கும் மாவட்டம்."
+    synonyms:
+      en: ["district", "dist", "dist."]
+      hi: ["ज़िला", "जिला"]
+      ta: ["மாவட்டம்"]
+
+  person.state:
+    type: enum
+    enum: state
+    handling: agent
+    labels: {en: "State", hi: "राज्य", ta: "மாநிலம்"}
+    explain:
+      en: "The state where you live permanently."
+      hi: "वह राज्य जहाँ आप स्थायी रूप से रहते हैं।"
+      ta: "நீங்கள் நிரந்தரமாக வசிக்கும் மாநிலம்."
+    synonyms:
+      en: ["state", "domicile state", "state of residence", "state/ut", "state / ut"]
+      hi: ["राज्य", "राज्य/केंद्र शासित प्रदेश"]
+      ta: ["மாநிலம்"]
+
+  person.pin:
+    type: digits
+    format: pin
+    handling: agent
+    labels: {en: "PIN code", hi: "पिन कोड", ta: "அஞ்சல் குறியீடு"}
+    explain:
+      en: "The 6-digit postal code of your area."
+      hi: "आपके इलाके का 6 अंकों का डाक कोड।"
+      ta: "உங்கள் பகுதியின் 6 இலக்க அஞ்சல் குறியீடு."
+    synonyms:
+      en: ["pin", "pincode", "pin code", "postal code", "zip", "zip code", "postcode"]
+      hi: ["पिन कोड", "पिनकोड", "पिन"]
+      ta: ["அஞ்சல் குறியீடு", "பின்கோடு", "பின் கோடு"]
+
+  person.annual_income:
+    type: money
+    format: amount
+    handling: agent
+    labels: {en: "Annual family income", hi: "परिवार की वार्षिक आय", ta: "குடும்ப ஆண்டு வருமானம்"}
+    explain:
+      en: "The total money your whole family earns in one year, as on your income certificate."
+      hi: "पूरे परिवार की एक साल की कुल कमाई, जैसी आय प्रमाण पत्र में लिखी है।"
+      ta: "வருமானச் சான்றிதழில் உள்ளபடி, உங்கள் குடும்பம் ஒரு வருடத்தில் ஈட்டும் மொத்த வருமானம்."
+    synonyms:
+      en: ["annual income", "family income", "annual family income", "income", "yearly income", "total income", "income per annum", "annual income (rs)", "family annual income"]
+      hi: ["वार्षिक आय", "आय", "पारिवारिक आय", "परिवार की वार्षिक आय", "सालाना आय", "सालाना आमदनी"]
+      ta: ["ஆண்டு வருமானம்", "வருமானம்", "குடும்ப வருமானம்"]
+
+  person.household_size:
+    type: number
+    format: household_size
+    handling: agent
+    labels: {en: "Number of family members", hi: "परिवार के सदस्यों की संख्या", ta: "குடும்ப உறுப்பினர்களின் எண்ணிக்கை"}
+    explain:
+      en: "How many people live and eat together in your household."
+      hi: "आपके घर में साथ रहने और खाने वाले लोगों की संख्या।"
+      ta: "உங்கள் வீட்டில் ஒன்றாக வசித்து உணவு உண்ணும் நபர்களின் எண்ணிக்கை."
+    synonyms:
+      en: ["family members", "number of family members", "number of members", "household size", "members in family", "no. of members", "total members"]
+      hi: ["सदस्यों की संख्या", "परिवार के सदस्य", "परिवार के सदस्यों की संख्या", "कुल सदस्य"]
+      ta: ["உறுப்பினர்கள்", "குடும்ப உறுப்பினர்கள்", "உறுப்பினர்களின் எண்ணிக்கை"]
+
+  aadhaar.number:
+    type: digits
+    format: aadhaar
+    handling: sensitive
+    labels: {en: "Aadhaar number", hi: "आधार संख्या", ta: "ஆதார் எண்"}
+    explain:
+      en: "The 12-digit number on your Aadhaar card. I only read out the last 4 digits."
+      hi: "आधार कार्ड पर लिखा 12 अंकों का नंबर। सुरक्षा के लिए सिर्फ़ आख़िरी 4 अंक बोले जाएंगे।"
+      ta: "உங்கள் ஆதார் அட்டையில் உள்ள 12 இலக்க எண். கடைசி 4 இலக்கங்களை மட்டுமே சொல்வேன்."
+    synonyms:
+      en: ["aadhaar", "aadhar", "aadhaar number", "aadhar number", "aadhaar no", "aadhar no", "uid", "uid number", "aadhaar no.", "uidai number"]
+      hi: ["आधार", "आधार संख्या", "आधार नंबर", "आधार कार्ड संख्या"]
+      ta: ["ஆதார்", "ஆதார் எண்"]
+
+  pan.number:
+    type: text
+    format: pan
+    handling: sensitive
+    labels: {en: "PAN", hi: "पैन नंबर", ta: "பான் எண்"}
+    explain:
+      en: "The 10-character number on your PAN card."
+      hi: "पैन कार्ड पर लिखा 10 अक्षरों का नंबर।"
+      ta: "உங்கள் பான் அட்டையில் உள்ள 10 எழுத்து எண்."
+    synonyms:
+      en: ["pan", "pan number", "pan no", "pan card number", "permanent account number"]
+      hi: ["पैन", "पैन नंबर", "पैन संख्या"]
+      ta: ["பான்", "பான் எண்"]
+
+  bank.account_number:
+    type: digits
+    format: account_number
+    handling: sensitive
+    labels: {en: "Bank account number", hi: "बैंक खाता संख्या", ta: "வங்கிக் கணக்கு எண்"}
+    explain:
+      en: "Your bank account number from your passbook. The money will be sent here."
+      hi: "पासबुक पर लिखा आपका बैंक खाता नंबर। पैसा इसी खाते में आएगा।"
+      ta: "பாஸ்புக்கில் உள்ள உங்கள் வங்கிக் கணக்கு எண். பணம் இந்தக் கணக்கிற்கு வரும்."
+    synonyms:
+      en: ["account number", "bank account", "bank account number", "account no", "a/c no", "a/c number", "acc no", "bank a/c no", "account no."]
+      hi: ["खाता संख्या", "खाता नंबर", "बैंक खाता", "बैंक खाता संख्या"]
+      ta: ["கணக்கு எண்", "வங்கிக் கணக்கு எண்"]
+    avoid: ["holder", "name", "नाम", "खाताधारक", "பெயர்", "confirm", "re-enter"]
+
+  bank.ifsc:
+    type: text
+    format: ifsc
+    handling: agent
+    labels: {en: "IFSC code", hi: "आईएफएससी कोड", ta: "IFSC குறியீடு"}
+    explain:
+      en: "An 11-character code for your bank branch, printed on your passbook."
+      hi: "आपकी बैंक शाखा का 11 अक्षरों का कोड, जो पासबुक पर छपा होता है।"
+      ta: "உங்கள் வங்கிக் கிளையின் 11 எழுத்துக் குறியீடு, பாஸ்புக்கில் அச்சிடப்பட்டிருக்கும்."
+    synonyms:
+      en: ["ifsc", "ifsc code", "bank ifsc", "ifs code"]
+      hi: ["आईएफएससी", "आईएफएससी कोड", "IFSC कोड"]
+      ta: ["IFSC", "IFSC குறியீடு"]
+
+  bank.holder_name:
+    type: text
+    format: name
+    handling: agent
+    labels: {en: "Account holder's name", hi: "खाताधारक का नाम", ta: "கணக்கு வைத்திருப்பவர் பெயர்"}
+    explain:
+      en: "The name on the bank account. It should match your Aadhaar name."
+      hi: "बैंक खाते पर लिखा नाम। यह आधार के नाम से मेल खाना चाहिए।"
+      ta: "வங்கிக் கணக்கில் உள்ள பெயர். இது ஆதார் பெயருடன் பொருந்த வேண்டும்."
+    synonyms:
+      en: ["account holder name", "account holder's name", "holder name", "name in bank", "name as per bank", "name as per bank account", "bank account holder name"]
+      hi: ["खाताधारक का नाम", "खाता धारक का नाम", "बैंक में नाम"]
+      ta: ["கணக்கு வைத்திருப்பவர் பெயர்", "கணக்கு வைத்திருப்பவர்"]
+
+  education.marks_percentage:
+    type: number
+    format: percentage
+    handling: agent
+    labels: {en: "Marks in last exam (%)", hi: "पिछली परीक्षा के अंक (%)", ta: "கடைசித் தேர்வு மதிப்பெண் (%)"}
+    explain:
+      en: "The percentage you scored in your last exam, from your marksheet."
+      hi: "आपकी पिछली परीक्षा में मिले प्रतिशत अंक, मार्कशीट से।"
+      ta: "உங்கள் மதிப்பெண் பட்டியலில் உள்ள கடைசித் தேர்வின் சதவீதம்."
+    synonyms:
+      en: ["percentage", "marks", "marks percentage", "% marks", "aggregate", "percentage of marks", "marks obtained (%)", "marks in last exam"]
+      hi: ["प्रतिशत", "अंक", "प्राप्तांक प्रतिशत", "अंक प्रतिशत"]
+      ta: ["மதிப்பெண்", "சதவீதம்"]
+
+  education.institution:
+    type: text
+    format: free_text
+    handling: agent
+    labels: {en: "School / college name", hi: "स्कूल / कॉलेज का नाम", ta: "பள்ளி / கல்லூரி பெயர்"}
+    explain:
+      en: "The name of the school or college where you study now."
+      hi: "जहाँ आप अभी पढ़ते हैं, उस स्कूल या कॉलेज का नाम।"
+      ta: "நீங்கள் இப்போது படிக்கும் பள்ளி அல்லது கல்லூரியின் பெயர்."
+    synonyms:
+      en: ["institution", "institution name", "college", "college name", "school", "school name", "name of institution", "institute name"]
+      hi: ["संस्थान", "संस्थान का नाम", "कॉलेज", "विद्यालय", "स्कूल का नाम"]
+      ta: ["கல்லூரி", "பள்ளி", "கல்வி நிறுவனம்"]
+
+  # ---- Person-only concepts: Sahayak points and explains, the person acts ----
+
+  auth.otp:
+    type: text
+    handling: user_only
+    labels: {en: "OTP", hi: "ओटीपी", ta: "OTP"}
+    explain:
+      en: "A one-time code sent to your phone. Only you should type it. Never share it with anyone."
+      hi: "आपके फ़ोन पर आया एक बार का कोड। इसे सिर्फ़ आप भरें, किसी को न बताएं।"
+      ta: "உங்கள் கைபேசிக்கு வரும் ஒருமுறைக் குறியீடு. அதை நீங்களே உள்ளிடுங்கள், யாரிடமும் சொல்லாதீர்கள்."
+    synonyms:
+      en: ["otp", "one time password", "one-time password", "verification code", "enter otp"]
+      hi: ["ओटीपी", "ओ.टी.पी."]
+      ta: ["OTP", "ஒருமுறைக் கடவுச்சொல்"]
+
+  auth.captcha:
+    type: text
+    handling: user_only
+    labels: {en: "Security code (CAPTCHA)", hi: "सुरक्षा कोड (कैप्चा)", ta: "பாதுகாப்புக் குறியீடு (CAPTCHA)"}
+    explain:
+      en: "Type the characters you see in the picture. This proves a person is filling the form."
+      hi: "तस्वीर में दिख रहे अक्षर भरें। इससे पता चलता है कि फ़ॉर्म इंसान भर रहा है।"
+      ta: "படத்தில் தெரியும் எழுத்துக்களை உள்ளிடுங்கள். படிவத்தை ஒரு நபர் நிரப்புகிறார் என்பதை இது காட்டுகிறது."
+    synonyms:
+      en: ["captcha", "security code", "enter the code", "verification text", "enter characters"]
+      hi: ["कैप्चा", "सुरक्षा कोड"]
+      ta: ["CAPTCHA", "பாதுகாப்புக் குறியீடு"]
+
+  consent.declaration:
+    type: boolean
+    handling: user_only
+    labels: {en: "Declaration", hi: "घोषणा", ta: "உறுதிமொழி"}
+    explain:
+      en: "You confirm that all details are true. Only you can tick this, after checking."
+      hi: "आप पुष्टि करते हैं कि सारी जानकारी सही है। जाँचने के बाद इसे सिर्फ़ आप ही टिक करें।"
+      ta: "எல்லா விவரங்களும் உண்மை என்று நீங்கள் உறுதிப்படுத்துகிறீர்கள். சரிபார்த்த பிறகு நீங்களே இதைத் தேர்வு செய்யுங்கள்."
+    synonyms:
+      en: ["declaration", "i declare", "i hereby declare", "i agree", "consent", "i confirm", "undertaking", "self declaration"]
+      hi: ["घोषणा", "मैं घोषणा करता", "मैं घोषणा करती", "सहमति", "स्व-घोषणा"]
+      ta: ["உறுதிமொழி", "ஒப்புதல்"]
+
+  upload.document:
+    type: file
+    handling: user_only
+    labels: {en: "Document upload", hi: "दस्तावेज़ अपलोड", ta: "ஆவணப் பதிவேற்றம்"}
+    explain:
+      en: "Choose the scanned document from the computer. For safety, you pick the file yourself."
+      hi: "कंप्यूटर से स्कैन किया हुआ दस्तावेज़ चुनें। सुरक्षा के लिए फ़ाइल आप खुद चुनें।"
+      ta: "கணினியிலிருந்து ஸ்கேன் செய்த ஆவணத்தைத் தேர்ந்தெடுங்கள். பாதுகாப்புக்காக கோப்பை நீங்களே தேர்வு செய்யுங்கள்."
+    synonyms:
+      en: ["upload", "attach", "choose file", "upload document", "attachment"]
+      hi: ["अपलोड", "संलग्न करें", "दस्तावेज़ अपलोड"]
+      ta: ["பதிவேற்று", "இணை"]
+
+  auth.password:
+    type: text
+    handling: never
+    labels: {en: "Password", hi: "पासवर्ड", ta: "கடவுச்சொல்"}
+    explain:
+      en: "Your password is private. Sahayak never reads or types it."
+      hi: "आपका पासवर्ड निजी है। सहायक इसे कभी नहीं पढ़ता या भरता।"
+      ta: "உங்கள் கடவுச்சொல் தனிப்பட்டது. சகாயக் அதை ஒருபோதும் படிப்பதோ நிரப்புவதோ இல்லை."
+    synonyms:
+      en: ["password", "passcode", "pin number", "mpin"]
+      hi: ["पासवर्ड"]
+      ta: ["கடவுச்சொல்"]
+
+# Values for enumerated concepts. `match` lists what portals tend to show.
+enums:
+  gender:
+    female: {labels: {en: "Female", hi: "महिला", ta: "பெண்"}, match: ["female", "f", "woman", "mahila", "महिला", "स्त्री", "பெண்"]}
+    male: {labels: {en: "Male", hi: "पुरुष", ta: "ஆண்"}, match: ["male", "m", "man", "purush", "पुरुष", "ஆண்"]}
+    transgender: {labels: {en: "Transgender", hi: "ट्रांसजेंडर", ta: "திருநங்கை"}, match: ["transgender", "t", "other", "third gender", "ट्रांसजेंडर", "अन्य", "திருநங்கை"]}
+  category:
+    general: {labels: {en: "General", hi: "सामान्य", ta: "பொது"}, match: ["general", "gen", "ur", "unreserved", "open", "सामान्य", "பொது"]}
+    obc: {labels: {en: "OBC", hi: "अन्य पिछड़ा वर्ग (OBC)", ta: "பிற்படுத்தப்பட்டோர் (OBC)"}, match: ["obc", "other backward class", "other backward classes", "bc", "पिछड़ा वर्ग", "अन्य पिछड़ा वर्ग"]}
+    sc: {labels: {en: "SC", hi: "अनुसूचित जाति (SC)", ta: "பட்டியல் சாதி (SC)"}, match: ["sc", "scheduled caste", "अनुसूचित जाति"]}
+    st: {labels: {en: "ST", hi: "अनुसूचित जनजाति (ST)", ta: "பழங்குடியினர் (ST)"}, match: ["st", "scheduled tribe", "अनुसूचित जनजाति"]}
+    ews: {labels: {en: "EWS", hi: "आर्थिक रूप से कमज़ोर वर्ग (EWS)", ta: "பொருளாதாரத்தில் நலிந்த பிரிவு (EWS)"}, match: ["ews", "economically weaker section", "आर्थिक रूप से कमजोर वर्ग"]}
+  state:
+    andhra_pradesh: {labels: {en: "Andhra Pradesh", hi: "आंध्र प्रदेश", ta: "ஆந்திரப் பிரதேசம்"}, match: ["andhra pradesh", "ap"]}
+    arunachal_pradesh: {labels: {en: "Arunachal Pradesh", hi: "अरुणाचल प्रदेश"}, match: ["arunachal pradesh"]}
+    assam: {labels: {en: "Assam", hi: "असम"}, match: ["assam"]}
+    bihar: {labels: {en: "Bihar", hi: "बिहार", ta: "பீகார்"}, match: ["bihar", "br"]}
+    chhattisgarh: {labels: {en: "Chhattisgarh", hi: "छत्तीसगढ़"}, match: ["chhattisgarh", "chattisgarh"]}
+    goa: {labels: {en: "Goa", hi: "गोवा"}, match: ["goa"]}
+    gujarat: {labels: {en: "Gujarat", hi: "गुजरात"}, match: ["gujarat"]}
+    haryana: {labels: {en: "Haryana", hi: "हरियाणा"}, match: ["haryana"]}
+    himachal_pradesh: {labels: {en: "Himachal Pradesh", hi: "हिमाचल प्रदेश"}, match: ["himachal pradesh"]}
+    jharkhand: {labels: {en: "Jharkhand", hi: "झारखंड"}, match: ["jharkhand"]}
+    karnataka: {labels: {en: "Karnataka", hi: "कर्नाटक", ta: "கர்நாடகா"}, match: ["karnataka"]}
+    kerala: {labels: {en: "Kerala", hi: "केरल", ta: "கேரளா"}, match: ["kerala"]}
+    madhya_pradesh: {labels: {en: "Madhya Pradesh", hi: "मध्य प्रदेश"}, match: ["madhya pradesh", "mp"]}
+    maharashtra: {labels: {en: "Maharashtra", hi: "महाराष्ट्र"}, match: ["maharashtra"]}
+    manipur: {labels: {en: "Manipur", hi: "मणिपुर"}, match: ["manipur"]}
+    meghalaya: {labels: {en: "Meghalaya", hi: "मेघालय"}, match: ["meghalaya"]}
+    mizoram: {labels: {en: "Mizoram", hi: "मिज़ोरम"}, match: ["mizoram"]}
+    nagaland: {labels: {en: "Nagaland", hi: "नागालैंड"}, match: ["nagaland"]}
+    odisha: {labels: {en: "Odisha", hi: "ओडिशा"}, match: ["odisha", "orissa"]}
+    punjab: {labels: {en: "Punjab", hi: "पंजाब"}, match: ["punjab"]}
+    rajasthan: {labels: {en: "Rajasthan", hi: "राजस्थान"}, match: ["rajasthan"]}
+    sikkim: {labels: {en: "Sikkim", hi: "सिक्किम"}, match: ["sikkim"]}
+    tamil_nadu: {labels: {en: "Tamil Nadu", hi: "तमिलनाडु", ta: "தமிழ்நாடு"}, match: ["tamil nadu", "tamilnadu", "tn"]}
+    telangana: {labels: {en: "Telangana", hi: "तेलंगाना", ta: "தெலங்கானா"}, match: ["telangana"]}
+    tripura: {labels: {en: "Tripura", hi: "त्रिपुरा"}, match: ["tripura"]}
+    uttar_pradesh: {labels: {en: "Uttar Pradesh", hi: "उत्तर प्रदेश"}, match: ["uttar pradesh", "up"]}
+    uttarakhand: {labels: {en: "Uttarakhand", hi: "उत्तराखंड"}, match: ["uttarakhand", "uttaranchal"]}
+    west_bengal: {labels: {en: "West Bengal", hi: "पश्चिम बंगाल"}, match: ["west bengal", "wb"]}
+    andaman_nicobar: {labels: {en: "Andaman and Nicobar Islands", hi: "अंडमान और निकोबार द्वीपसमूह"}, match: ["andaman and nicobar islands", "andaman & nicobar"]}
+    chandigarh: {labels: {en: "Chandigarh", hi: "चंडीगढ़"}, match: ["chandigarh"]}
+    dnh_dd: {labels: {en: "Dadra and Nagar Haveli and Daman and Diu", hi: "दादरा और नगर हवेली और दमन और दीव"}, match: ["dadra and nagar haveli and daman and diu"]}
+    delhi: {labels: {en: "Delhi", hi: "दिल्ली"}, match: ["delhi", "nct of delhi"]}
+    jammu_kashmir: {labels: {en: "Jammu and Kashmir", hi: "जम्मू और कश्मीर"}, match: ["jammu and kashmir", "j&k"]}
+    ladakh: {labels: {en: "Ladakh", hi: "लद्दाख"}, match: ["ladakh"]}
+    lakshadweep: {labels: {en: "Lakshadweep", hi: "लक्षद्वीप"}, match: ["lakshadweep"]}
+    puducherry: {labels: {en: "Puducherry", hi: "पुडुचेरी", ta: "புதுச்சேரி"}, match: ["puducherry", "pondicherry"]}
+
+# Which document provides which person property, in order of trust.
+documents:
+  aadhaar:
+    labels: {en: "Aadhaar card", hi: "आधार कार्ड", ta: "ஆதார் அட்டை"}
+    provides: [person.name, person.dob, person.gender, person.address, person.district, person.state, person.pin, aadhaar.number]
+  income_certificate:
+    labels: {en: "income certificate", hi: "आय प्रमाण पत्र", ta: "வருமானச் சான்றிதழ்"}
+    provides: [person.annual_income, person.father_name]
+  bank_passbook:
+    labels: {en: "bank passbook", hi: "बैंक पासबुक", ta: "வங்கி பாஸ்புக்"}
+    provides: [bank.account_number, bank.ifsc, bank.holder_name]
+  marksheet:
+    labels: {en: "marksheet", hi: "मार्कशीट", ta: "மதிப்பெண் பட்டியல்"}
+    provides: [education.marks_percentage, education.institution, person.father_name]
+  caste_certificate:
+    labels: {en: "caste certificate", hi: "जाति प्रमाण पत्र", ta: "சாதிச் சான்றிதழ்"}
+    provides: [person.category, person.father_name]
+  ration_card:
+    labels: {en: "ration card", hi: "राशन कार्ड", ta: "குடும்ப அட்டை"}
+    provides: [person.household_size]
+  pan_card:
+    labels: {en: "PAN card", hi: "पैन कार्ड", ta: "பான் அட்டை"}
+    provides: [pan.number, person.father_name]
+  contact:
+    labels: {en: "details you gave", hi: "आपकी बताई जानकारी", ta: "நீங்கள் கொடுத்த விவரங்கள்"}
+    provides: [person.mobile, person.email, person.household_size, person.category, education.institution]

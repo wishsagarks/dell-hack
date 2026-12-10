@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Scholarship Application · Practice Portal</title>
+<link rel="stylesheet" href="../portal.css">
+</head>
+<body>
+<div class="practice-banner">Practice portal for training only. Not a government website. Use sample data only.</div>
+<header class="portal"><h1>Student Scholarship Application</h1><p>Practice portal · Step 2 of 2</p></header>
+<main>
+  <div class="steps"><span>1. Applicant Details</span><span class="on">2. Academic &amp; Bank Details</span></div>
+  <form id="step2" novalidate autocomplete="off">
+    <h2>Academic &amp; Bank Details</h2>
+    <div class="grid">
+      <div class="field wide"><label for="institution" class="req">Name of Institution</label><input type="text" id="institution" name="institution" maxlength="100" required><span class="error"></span></div>
+      <div class="field"><label for="marks" class="req">Marks in Last Exam (%)</label><input type="number" id="marks" name="marks" min="0" max="100" step="0.01" required><span class="error"></span></div>
+      <div class="field"><label for="income" class="req">Annual Family Income (₹)</label><input type="number" id="income" name="income" min="0" required><span class="error"></span></div>
+      <div class="field"><label for="accNo" class="req">Bank Account Number</label><input type="text" id="accNo" name="accNo" maxlength="18" inputmode="numeric" required><span class="error"></span></div>
+      <div class="field"><label for="ifsc" class="req">IFSC Code</label><input type="text" id="ifsc" name="ifsc" maxlength="11" required><span class="error"></span></div>
+      <div class="field wide"><label for="accHolder" class="req">Account Holder's Name</label><input type="text" id="accHolder" name="accHolder" maxlength="60" required><span class="error"></span></div>
+      <div class="field wide"><label for="incomeCert" class="req">Upload Income Certificate <span class="hint">(PDF or image, max 1 MB)</span></label><input type="file" id="incomeCert" name="incomeCert" accept=".pdf,image/*" required><span class="error"></span></div>
+      <div class="field wide"><label for="captcha" class="req">Enter the code shown</label>
+        <div class="captcha"><span class="code" aria-label="security code image"></span><input type="text" id="captcha" name="captcha" maxlength="5" required><button class="secondary small" id="refreshCaptcha" type="button">New code</button></div><span class="error"></span></div>
+      <div class="field wide"><label class="declare"><input type="checkbox" id="declare" name="declare" required> I declare that the information given above is true to the best of my knowledge.</label><span class="error"></span></div>
+    </div>
+    <div class="actions">
+      <button type="button" id="backBtn" class="secondary">Back</button>
+      <button type="submit" id="submitBtn" class="primary">Final Submit</button>
+    </div>
+  </form>
+  <div class="success"><h2>Application submitted</h2><p>Your application reference number is</p><p class="ref"></p><p class="note">This is a practice portal. Nothing was sent anywhere.</p></div>
+</main>
+<script src="../portal.js"></script>
+<script>
+  Portal.initCaptcha();
+  const form = document.getElementById("step2");
+  document.getElementById("backBtn").addEventListener("click", () => (location.href = "step1.html"));
+  form.addEventListener("submit", (e) => { e.preventDefault(); if (Portal.validate(form)) Portal.succeed("SCH"); });
+</script>
+<script src="/overlay/sahayak.js"></script>
+</body>
+</html>
