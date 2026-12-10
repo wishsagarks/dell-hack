@@ -1,13 +1,13 @@
-# Concept Note: Sahayak, a Screen-Aware Agent for Government Portals
+# Concept Note: Sahayak, a Screen-Aware Agent for India's Online Public Services
 
 ## 1. The problem
 
-Track 2 · AI for Bharat (IT). Government services have moved online, but portals like GST are complex and mostly in English. Millions of small shop owners cannot file their own GST returns. They pay accountants to retype paper bills, wait days, and lose input tax credit to typing errors. Asking others for help is risky, because the screen shows their GSTIN, bank and Aadhaar details.
+Track 2 · AI for Bharat (IT). Scholarships, pensions, certificates and ration cards now sit on hundreds of portals, mostly in English, each with different forms and rules. Millions depend on cyber cafés and middlemen, pay fees, and see applications rejected for a misspelt name or missing document. They also hand strangers their Aadhaar and bank details.
 
 ## 2. Your idea
 
-A screen-aware voice agent for government portals, starting with GST. It sees the screen, explains fields in the user's language, points where to click and fills fields from photographed bills. A GST knowledge graph links each field to a concept and rule, so it checks GSTINs and tax rates, with reasons. It never submits or pays without a yes. It runs on Dell Pro Precision with GB10, so screen data stays local.
+A screen-aware voice agent that works on any government portal. It sees the screen, explains each field in the user's language, points where to click and fills fields from their documents. A semantic knowledge graph maps every field to a concept like name, income or Aadhaar, and checks eligibility and documents first. It never submits or pays without a yes. Everything runs locally on Dell Pro Precision with GB10.
 
 ## 3. Before and after
 
-Lakshmi runs a three-person saree shop in Madurai. She cannot use the English GST portal, so each month she carries about 400 paper bills to her accountant, waits a week, and still loses input tax credit to typing errors. With the agent, she photographs her bills and opens the portal on the shop computer. The agent speaks in Tamil, points to each field and fills it from her bills. It stops on 12 flagged items, explains each one and waits for her yes. She files GSTR-1 herself in an afternoon, and her data never leaves the shop.
+Meena runs a Common Service Centre in a village near Gaya, Bihar. Each day about 40 people bring her papers for scholarships, pensions and certificates across a dozen portals. She retypes every form. Many come back rejected because a name is spelt differently from the Aadhaar, and citizens cannot read what she files for them. With the agent, forms fill from scanned documents, names match the Aadhaar, and missing papers are flagged first. It explains each form to the citizen in Hindi and waits for their yes. Fewer applications bounce, and Meena serves more people.

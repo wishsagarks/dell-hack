@@ -1,162 +1,187 @@
 # Sahayak: Architecture
 
-A screen-aware, voice-first agent that guides small shop owners through the GST portal in their own language. It is grounded in a GST ontology and runs fully on a local Dell Pro Precision with GB10.
+A screen-aware, voice-first agent that guides people through **any** Indian government portal in their own language. It is grounded in a semantic citizen-services ontology and runs fully on a local Dell Pro Precision with GB10.
 
-Inspired by screen-aware desktop assistants that see the screen, talk to the user and point at what to click. Sahayak adds three things: a domain ontology, fixed validation rules, and Indic voice.
+**Inspiration:** screen-aware desktop assistants (such as Clicky) that see the screen, talk to the user and point at what to click.
+**What Sahayak adds:**
+- a semantic ontology that makes one agent work across many portals
+- fixed eligibility and document rules
+- an Indian-language skills layer, in the style of Sarvam's tools, running on local open models
 
 ## Design principles
 
-1. **Ground every action in the ontology.** The agent acts only on screen elements it has mapped to a known GST concept. Anything unmapped is explained, never touched.
-2. **Use rules for facts and the LLM for language.** GSTIN checksums, HSN-to-rate checks and due dates are code. The LLM explains, translates and plans.
-3. **Keep a person in control.** The agent fills and points. It never clicks Submit, File, Pay or anything that sends an OTP. Those need a spoken or tapped "yes" and are always done by the user.
-4. **Keep everything local.** Screenshots, bill photos, GSTINs and bank details never leave the GB10. This is the reason the product needs local hardware.
+1. **One ontology, many portals.** The agent understands *concepts* (applicant name, annual income, Aadhaar number), not page layouts. A new portal is a new mapping, not new code.
+2. **Use rules for facts and the LLM for language.** Eligibility, document checks and formats are code. The LLM explains, translates, plans and proposes mappings.
+3. **Keep a person in control.** The agent fills and points. Submit, Pay, e-Sign and anything that triggers an OTP are always done by the person, after a spoken or tapped "yes".
+4. **Keep everything local.** Screens, documents, Aadhaar and bank details never leave the GB10. No hosted APIs in the data path.
+5. **Meet users in their language.** Voice first, code-mixed speech welcome (Hinglish, Tanglish), plain-language explanations rather than literal translations.
 
 ## System overview
 
 ```
-┌──────────── Shop computer (browser) ─────────────┐        ┌────────────── Dell Pro Precision GB10 ──────────────┐
-│                                                   │        │                                                      │
-│  Browser extension                                │  LAN   │  Perception                                          │
-│   • reads page structure + accessibility tree     │◄──────►│   • page-structure parser (primary)                  │
-│   • screenshots (fallback for PDFs and images)    │  WS    │   • vision-language model (fallback + bill OCR)      │
-│   • overlay: pointer, highlight, captions         │        │                                                      │
-│   • fills fields only after the agent says "safe" │        │  Ontology layer                                      │
-│                                                   │        │   • GST domain graph                                 │
-│  Mic / speaker                                    │        │   • screen-to-concept mapper                         │
-│  Phone camera → bill photos                       │        │   • rule engine (validation + action allowlist)      │
-└───────────────────────────────────────────────────┘        │                                                      │
-                                                              │  Agent loop (planner + tools)                        │
-                                                              │  Speech: Indic speech-to-text / text-to-speech       │
-                                                              │  Local store: bills, entries, audit log              │
-                                                              └──────────────────────────────────────────────────────┘
+┌──────── Citizen / CSC computer (browser) ────────┐        ┌───────────────── Dell Pro Precision GB10 ─────────────────┐
+│                                                   │        │                                                            │
+│  Browser extension                                │  LAN   │  Perception                                                │
+│   • reads page structure + accessibility tree     │◄──────►│   • page-structure parser (primary)                        │
+│   • screenshots (fallback)                        │  WS    │   • vision-language model (fallback, document reading)     │
+│   • overlay: pointer, highlight, captions         │        │                                                            │
+│   • fills fields only after the agent says "safe" │        │  Ontology layer                                            │
+│                                                   │        │   • citizen-services knowledge graph                       │
+│  Mic / speaker                                    │        │   • screen-to-concept mapper (portal maps)                 │
+│  Scanner / phone camera → documents               │        │   • rule engine (eligibility, documents, formats)          │
+└───────────────────────────────────────────────────┘        │   • action allowlist                                       │
+                                                              │                                                            │
+                                                              │  Language skills (Sarvam-style, local)                     │
+                                                              │   • speech-to-text · language ID · translation             │
+                                                              │   • transliteration · simplification · text-to-speech      │
+                                                              │                                                            │
+                                                              │  Agent loop (planner + skills as tools)                    │
+                                                              │  Local store: applicant profile, documents, audit log      │
+                                                              └────────────────────────────────────────────────────────────┘
 ```
 
-## The ontology layer
+## 1. The semantic ontology
 
-This is the core of the system: what the agent knows, what it may do, and why.
+The core of the system: what the agent knows, what it may do, and why. Written once in a language-neutral form; aligned with schema.org (`GovernmentService`, `Person`) where that fits.
 
-### 1. GST domain graph
-
-Concepts and how they relate, written once and independent of language.
+### 1a. Citizen-services knowledge graph
 
 | Concept | Key properties | Linked to |
 |---|---|---|
-| `Business` | legal name, GSTIN, state code | files `Return` |
-| `Invoice` | number, date, taxable value, place of supply | issued by / to `Business`, has `LineItem` |
-| `LineItem` | description, HSN code, quantity, value | taxed at `TaxRate` |
-| `GSTIN` | 15 characters, state code, PAN, checksum | identifies `Business` |
-| `TaxRate` | CGST/SGST or IGST split | applies to `HSNCode` |
-| `Return` | type (GSTR-1, GSTR-3B), period, due date | made of `Invoice` |
-| `InputTaxCredit` | eligible amount | comes from `Invoice` |
+| `Person` | name (native script + Roman), date of birth, gender, address, category, annual income | holds `Document`, makes `Application` |
+| `Document` | type, number, issuer, issue date, expiry | **provides** `Person` properties (e.g. Aadhaar → name, DOB, address) |
+| `DocumentType` | Aadhaar, PAN, ration card, income certificate, caste certificate, bank passbook, marksheet | validated by `FormatRule` |
+| `BankAccount` | account number, IFSC, holder name | linked to `Person` |
+| `Service` | e.g. scholarship, old-age pension, birth certificate | **requires** `DocumentType`, **has** `EligibilityRule` |
+| `EligibilityRule` | condition on `Person` properties (income ≤ limit, age ≥ 60, state of residence) | belongs to `Service` |
+| `Application` | service, status, reference number | for `Service`, by `Person` |
+| `Portal` / `Screen` / `Field` / `Action` | URL patterns, selectors, risk level | `Field` **binds to** a `Person` / `Document` property |
 
-Each concept carries labels in several languages, for example `GSTIN` → "GST எண்" (Tamil), "जीएसटी नंबर" (Hindi). Adding a language means adding labels, not retraining.
+Every concept carries labels and plain-language explanations in many languages, for example `Person.annualIncome` → "वार्षिक आय — पूरे परिवार की एक साल की कमाई". Adding a language means adding labels.
 
-### 2. Screen-to-concept map
+The key idea is the chain **Field → Concept → Document**. When a portal asks for "Applicant Name (as per Aadhaar)", the agent knows which concept that is, which document holds it, and which rules apply, on any portal.
 
-Each portal screen is described as a `Screen` with `Field` and `Action` elements, and each one is bound to a concept:
+### 1b. Portal maps (screen-to-concept)
+
+Each portal screen is described as data:
 
 ```yaml
-screen: gstr1.b2b_invoice_add
-match: { url_contains: "/returns/gstr1", heading: "Add Invoice" }
+portal: state_scholarship
+screen: applicant_details
+match: { url_contains: "/scholarship/apply", heading: "Applicant Details" }
 fields:
-  - { selector: "#ctin", concept: Invoice.recipient.GSTIN }
-  - { selector: "#inum", concept: Invoice.number }
-  - { selector: "#idt", concept: Invoice.date }
-  - { selector: "#val", concept: Invoice.value }
+  - { selector: "#appName", concept: Person.name.roman, source: Aadhaar }
+  - { selector: "#dob", concept: Person.dateOfBirth, source: Aadhaar }
+  - { selector: "#income", concept: Person.annualIncome, source: IncomeCertificate }
+  - { selector: "#ifsc", concept: BankAccount.ifsc, source: BankPassbook }
 actions:
-  - { selector: "button.save", kind: save, risk: low }
-  - { selector: "button.submit", kind: submit, risk: user_only }
+  - { selector: "button.saveDraft", kind: save, risk: low }
+  - { selector: "button.finalSubmit", kind: submit, risk: user_only }
 ```
 
-*Selectors are illustrative; real ones are captured during the build.*
+*Selectors are illustrative.*
 
-When a screen does not match a known map, the vision model proposes bindings. These are shown to the user as suggestions and are never acted on automatically.
+**Scaling to new portals.** On a screen with no map, the vision model plus page structure propose concept bindings. An operator approves them once, and the map is saved and reused for everyone. The ontology stays fixed; only maps grow.
 
-### 3. Rule engine
+### 1c. Rule engine
 
-Fixed checks that run before any field is filled:
+| Kind | Examples |
+|---|---|
+| Eligibility | income below the scheme limit; age ≥ 60 for pension; resident of the state |
+| Required documents | the service needs an income certificate issued in the last 12 months |
+| Formats | Aadhaar 12 digits with a valid checksum; IFSC format; PIN code; date formats |
+| Consistency | the name on the form matches the Aadhaar spelling; bank holder name matches the applicant |
 
-- GSTIN format and checksum; state code matches place of supply.
-- Tax rate matches the HSN code; CGST+SGST for sales within the state, IGST for sales to other states.
-- Invoice date falls in the return period; no duplicate invoice numbers.
-- Totals add up: line items → taxable value → tax.
+Every failed rule becomes a **flag** with a spoken reason: "आपकी आय प्रमाण पत्र 14 महीने पुराना है। इस योजना के लिए 12 महीने से नया चाहिए।" ("Your income certificate is 14 months old. This scheme needs one newer than 12 months.")
 
-Each failed rule produces a **flag** with a reason the agent can say aloud: "This bill's GST number belongs to Karnataka, but it charges CGST and SGST. Should it be IGST?"
+### 1d. Action allowlist
 
-### 4. Action allowlist
-
-| Risk level | Examples | Who acts |
+| Risk | Examples | Who acts |
 |---|---|---|
 | `read` | explain a field, point at it | agent |
-| `low` | type into a mapped field, Save draft | agent, after the user confirms the value |
-| `user_only` | Submit, File, Pay, anything that sends an OTP | user only; the agent just points |
-| unmapped | anything not in the ontology | nobody; the agent only explains |
+| `low` | type into a mapped field, save a draft | agent, after the value is confirmed |
+| `user_only` | Submit, Pay, e-Sign, Send OTP | person only; the agent points and waits |
+| unmapped | anything not in a portal map | nobody; the agent only explains |
 
-This also protects against prompt injection: text on the page cannot add actions, because actions come only from the ontology.
+Text on a page cannot add actions, because actions come only from approved maps. This is the main defence against prompt injection.
 
-## Agent loop
+## 2. Language skills (Sarvam-style, on-device)
 
-```
-perceive   → page structure (+ screenshot) → current Screen + Field values
-ground     → bind elements to concepts; load the user's pending bills
-plan       → next step toward the goal (e.g. "add invoice 37 of 400")
-validate   → rule engine on the proposed values → flags
-explain    → Indic text-to-speech + captions; pointer on the target field
-confirm    → user says yes / no / corrects by voice
-act        → fill (low risk) or point and wait (user_only)
-log        → append to the audit log (what, why, who confirmed)
-```
+Each skill is a tool the agent can call. All run locally on the GB10.
 
-## Bill ingestion
-
-1. Photo from the phone → vision model / OCR → raw text.
-2. Extract into an `Invoice` with `LineItem`s, schema-constrained to the ontology.
-3. Run the rule engine → clean entries plus flagged entries.
-4. Flagged entries are asked about by voice in batches ("12 bills need your check").
-
-## Tech stack (candidates to confirm on GB10)
-
-| Layer | Candidate | Notes |
+| Skill | What it does | Why it matters |
 |---|---|---|
-| LLM (planning, explanation) | Open-weight instruction model that fits in GB10 memory | Must handle Tamil and Hindi well; test early |
-| Vision-language model | Open-weight VLM | Bill OCR plus screen fallback |
-| Speech-to-text | AI4Bharat Indic models | Tamil first, Hindi second |
-| Text-to-speech | Indic text-to-speech model | Natural voice matters for trust |
-| Ontology store | YAML/JSON-LD source → in-memory graph (rdflib or NetworkX) | No heavy reasoner needed |
-| Rules | Plain Python with tests | Fixed, testable, explainable |
-| Client | Chrome extension (Manifest V3) + WebSocket | Page structure, overlay, autofill |
-| Agent runtime | Python service; evaluate NemoClaw from the workshops | Tool calling over ontology-typed tools |
-| Storage | SQLite | Bills, entries, audit log |
+| `listen` | Speech-to-text, including code-mixed speech | People say "income certificate wala page" |
+| `detect_language` | Identifies the user's language and script | Picks the voice and labels automatically |
+| `translate` | Field labels and help text into the user's language | Cached per concept, so it's fast and consistent |
+| `simplify` | Turns official wording into plain speech | "Domicile" → "आप किस राज्य के स्थायी निवासी हैं" |
+| `transliterate` | Native script ↔ Roman for names and addresses | Keeps the spelling the same as on the Aadhaar, the top cause of rejections |
+| `speak_numbers` | Reads amounts and dates the local way | "ढाई लाख", not "two hundred fifty thousand" |
+| `speak` | Text-to-speech in the user's language | A natural voice builds trust |
+
+**Candidate models** (confirm the licence and Indian-language quality on GB10 before the event):
+
+| Need | Candidates |
+|---|---|
+| Planner / explainer LLM | Sarvam 30B (Apache 2.0, open weights) or Sarvam-M 24B; fall back to another open model if tool calling is weak |
+| Speech-to-text | AI4Bharat IndicConformer |
+| Translation | AI4Bharat IndicTrans2 |
+| Transliteration | AI4Bharat IndicXlit |
+| Text-to-speech | AI4Bharat Indic Parler-TTS |
+| Document reading | An open vision-language model with Indian-script OCR |
+
+Sarvam's own speech and translation models (Saarika, Bulbul) are offered as a hosted API. Using them would send data off the device, so they are out of the default build. At most they could be an opt-in cloud mode.
+
+## 3. Agent loop
+
+```
+perceive   → page structure (+ screenshot) → current Portal/Screen + Field values
+ground     → bind elements to concepts via the portal map (or propose a new map)
+recall     → the applicant's profile and documents from the local store
+plan       → next step toward the goal ("fill Applicant Details")
+validate   → rule engine → flags
+explain    → simplify + translate + speak; pointer on the target field
+confirm    → the person says yes / no / a correction (in any language)
+act        → fill (low risk) or point and wait (user_only)
+log        → audit entry: what, from which document, which rule, who confirmed
+```
+
+## 4. Document ingestion
+
+1. Scan or photo → vision model / OCR → text in the original script.
+2. Classify the `DocumentType`; extract properties into the schema.
+3. Transliterate names and addresses to Roman script, matching the Aadhaar spelling.
+4. Build the applicant profile. Conflicts between documents become flags to resolve before any form is touched.
 
 ## Demo plan
 
-The live GST portal needs a login and OTP, and a real filing should not happen on stage. The demo uses a **local sandbox form that follows the GSTR-1 invoice flow**: unbranded, clearly labelled as a practice environment, and running on the GB10. The same screen maps and rules point at the real portal in production.
+Real portals need logins and OTPs and should not see test submissions. The demo uses **three local, unbranded sandbox forms** with different layouts, clearly labelled as practice:
 
-Demo script (about 4 minutes):
-1. Lakshmi photographs 20 sample bills; the agent says "17 are ready, 3 need your check."
-2. She opens the GSTR-1 sandbox; the agent greets her in Tamil and points at "Add invoice".
-3. The agent fills one invoice field by field, saying what each field means.
-4. A flagged bill: wrong tax type for an out-of-state buyer. The agent explains; she says "change it".
-5. She reaches Submit; the agent points and waits. She submits herself.
-6. Show the audit log and the network monitor: nothing left the machine.
+1. **Scholarship form:** the agent fills it from Aadhaar, an income certificate and a bank passbook; it flags an income certificate that is too old.
+2. **Pension form:** a different layout, the **same ontology**. The agent fills it straight away and checks age eligibility.
+3. **A form the agent has never seen:** the vision model proposes bindings, the operator approves them, and the agent continues. This proves it is generic.
+
+Throughout, the agent speaks Hindi to the citizen, handles a Hinglish correction, and stops at Submit for the person. End with the audit log and a network monitor showing nothing left the machine.
 
 ## Risks and how we handle them
 
 | Risk | Handling |
 |---|---|
-| Portal layout changes | Screen maps are data, not code; the vision fallback proposes new bindings |
-| LLM gets a tax fact wrong | Facts come from the rule engine, never from the LLM |
-| Prompt injection from page text | Actions come only from the ontology allowlist |
-| Poor Tamil speech-to-text in a noisy shop | Confirm by yes/no, show captions, allow a tap to confirm |
-| Users mostly on phones | Version 1 targets shop computers and Common Service Centre or cyber-café PCs; Android overlay is on the roadmap |
+| Too close to Dell's IT example ("help fill online forms in own language") | Lead with what's different: screen-aware pointing, ontology across portals, eligibility and document checks, name consistency, local privacy, no payments |
+| "Any portal" is too big for 24 hours | The ontology is generic; the demo proves it on 3 forms, including one unseen |
+| LLM gets a rule wrong | Eligibility and formats come from the rule engine, never the LLM |
+| Prompt injection from page text | Actions come only from approved portal maps |
+| Speech-to-text errors in noisy CSCs | Yes/no confirmation, on-screen captions, tap to confirm |
+| Most citizens use phones | Version 1 targets CSC and cyber-café PCs (where the forms are filled today); Android overlay is on the roadmap |
+| Model licences | Use only open-weight models with licences that suit the project; check before the event |
 
 ## 24-hour build split (team of 4)
 
 | Person | Hours 0–8 | Hours 8–16 | Hours 16–24 |
 |---|---|---|---|
-| A: Ontology + rules | GST graph, labels, rules with tests | Screen maps for the sandbox | Flag explanations, polish |
-| B: Agent + models | Load models on GB10, agent loop | Bill extraction into the schema | Latency tuning, failure paths |
+| A: Ontology + rules | Knowledge graph, labels, rules with tests | Portal maps for 2 sandboxes | Proposing maps for unseen forms, flag explanations |
+| B: Agent + models | Load LLM + vision model on GB10, agent loop | Document reading into the schema | Latency tuning, failure paths |
 | C: Client | Extension, page reading, overlay pointer | Autofill, confirm UI | Demo flow, captions |
-| D: Voice + demo | Tamil speech-to-text and text-to-speech | Voice confirm loop | Sandbox, sample bills, pitch, rehearsal |
+| D: Language skills | Speech-to-text, text-to-speech, language ID | Translate, simplify, transliterate | 3 sandbox forms, sample documents, pitch, rehearsal |
 
-Before the event: prove the models run on GB10 and handle Tamil, and write the ontology and rules (they don't need the hardware).
+Before the event: prove the models run on GB10 in Hindi, and write the ontology, rules and sandboxes (none of these need the hardware).

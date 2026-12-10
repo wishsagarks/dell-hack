@@ -4,6 +4,7 @@ How `concept-note.md` answers each requirement in `buildathon-brief.md`.
 
 **Track:** Track 2 · AI for Bharat
 **Category (vertical):** IT
+**Idea:** Sahayak, a generic screen-aware agent for India's online public services, built on a semantic ontology, with Indian-language skills that run locally.
 
 ## Format requirements
 
@@ -11,7 +12,7 @@ How `concept-note.md` answers each requirement in `buildathon-brief.md`.
 |---|---|---|
 | Word or PDF file | Markdown now; export to `.docx`/PDF before upload | To do |
 | One page | 3 short sections, fits on one page | OK |
-| 250 words or less | 234 words in the three sections | OK |
+| 250 words or less | 220 words in the three sections | OK |
 | Divided into 3 sections | 1. The problem · 2. Your idea · 3. Before and after | OK |
 | Uploaded by the team captain on Cvent | Captain uploads | To do |
 | Deadline 18 December, 23:59 | — | To do |
@@ -21,45 +22,55 @@ How `concept-note.md` answers each requirement in `buildathon-brief.md`.
 
 | Section | Brief asks | Limit | Our words | How we answer it |
 |---|---|---|---|---|
-| 1. The problem | Which track? Who is affected, and what goes wrong today? | 75 | 66 | Opens with "Track 2 · AI for Bharat (IT)". **Who:** millions of small shop owners. **What goes wrong:** English-only, complex portals → they pay accountants to retype bills, wait days, lose input tax credit, and expose GSTIN, bank and Aadhaar details when asking for help. |
-| 2. Your idea | What will your AI agent do? | 75 | 72 | Sees the screen, explains fields in the user's language, points where to click, fills fields from bill photos, checks GSTINs and tax rates with reasons, never submits or pays without a yes, runs locally on GB10. |
-| 3. Before and after | One real person: what do they do today, and what changes? | 100 | 97 | **Lakshmi**, saree shop in Madurai. **Today:** 400 paper bills a month to an accountant, a week's wait, lost credit. **After:** photographs bills, Tamil guidance on the portal, 12 flagged items to confirm, files GSTR-1 herself in an afternoon, data stays in the shop. |
+| 1. The problem | Which track? Who is affected, and what goes wrong today? | 75 | 57 | Opens with "Track 2 · AI for Bharat (IT)". **Who:** millions who must use public-service portals. **What goes wrong:** hundreds of English-only portals with different rules → reliance on middlemen, fees, rejections for misspelt names or missing documents, Aadhaar and bank details handed to strangers. |
+| 2. Your idea | What will your AI agent do? | 75 | 69 | Works on any government portal: sees the screen, explains in the user's language, points, fills from documents; a semantic knowledge graph maps fields to concepts and checks eligibility and documents; never submits or pays without a yes; local on GB10. |
+| 3. Before and after | One real person: what do they do today, and what changes? | 100 | 95 | **Meena**, Common Service Centre operator near Gaya. **Today:** 40 people a day, a dozen portals, retyping, rejections over name spelling, citizens can't read what's filed. **After:** fills from scanned documents, names match the Aadhaar, missing papers flagged first, explained to the citizen in Hindi, fewer rejections, more people served. |
 
 ## Track 2 fit
 
 | Track 2 says | Where the note shows it |
 |---|---|
-| "Real problems faced by citizens, customers or communities" | Small shop owners shut out of a mandatory government service (section 1) |
-| "Potential to make a difference across the country" | "Government portals, starting with GST"; any Indian language via the ontology's language labels (section 2) |
-| Built on Dell Pro Precision with GB10, local AI | "Runs on Dell Pro Precision with GB10, so screen data stays local" (section 2); "her data never leaves the shop" (section 3) |
+| "Real problems faced by citizens, customers or communities" | Citizens shut out of scholarships, pensions, certificates and ration cards (section 1) |
+| "Potential to make a difference across the country" | "Works on any government portal"; languages are labels in the ontology; Common Service Centres exist across India (sections 2–3) |
+| Built on Dell Pro Precision with GB10, local AI | "Everything runs locally on Dell Pro Precision with GB10" (section 2) |
+
+## How the idea maps to your three building blocks
+
+| Your building block | In the note | In `architecture.md` |
+|---|---|---|
+| Semantic ontology, agentic knowledge | "A semantic knowledge graph maps every field to a concept… and checks eligibility and documents first" | Knowledge graph, portal maps, rule engine, action allowlist |
+| Screen-aware agent in the style of Clicky | "Sees the screen… points where to click and fills fields" | Browser extension, page-structure parsing, overlay pointer |
+| Sarvam-style language skills | "Explains each field in the user's language", "names match the Aadhaar", "in Hindi" | `listen`, `translate`, `simplify`, `transliterate`, `speak_numbers`, `speak`, on local open models |
 
 ## IT vertical: how we differ from Dell's example
 
-The brief's IT example for Track 2 is *"An assistant that helps first-time users fill online forms and use digital payments in their own language,"* and it says **not to replicate the examples**. Ours is in the same space, so the difference has to be clear:
+The brief's IT example for Track 2 is *"An assistant that helps first-time users fill online forms and use digital payments in their own language,"* and it says **not to replicate the examples**. A generic version is even closer to it, so the differences must come across clearly in the note and the pitch:
 
 | Dell's example | Sahayak |
 |---|---|
-| General form-filling help | A specific, high-stakes job: GST filing for small businesses |
-| Explains in the user's language | **Sees the screen** and **points** at each field, so the user learns the real portal |
-| Help is the input | Fills fields **from photographed bills**, so nobody retypes them |
-| Not stated | A **GST knowledge graph and fixed rules** check GSTINs and tax rates and give a reason for every flag |
-| Includes digital payments | **Never submits or pays**: the user always takes the final step |
-| Not stated | **Runs locally on GB10**: screen data with Aadhaar, bank and GSTIN never leaves the shop |
+| Helps users fill forms | **Sees the screen and points**, so the user learns the real portal |
+| Help is typed or spoken | **Fills from scanned documents**, so nobody retypes them |
+| Not stated | **Semantic ontology**: one agent across many portals; a new portal is a mapping, not new code |
+| Not stated | **Checks eligibility and documents before submitting**, so fewer rejections |
+| Not stated | **Names match the Aadhaar spelling** through transliteration, the top cause of rejections |
+| Includes digital payments | **Never submits or pays**: the person always takes the final step |
+| Not stated | **Runs locally on GB10**: Aadhaar, bank and document data never leave the machine |
+| First-time users | Also serves **CSC operators**, who fill forms for millions of people every day |
 
 ## Words that tie the note to the brief
 
 | Brief term | In our note |
 |---|---|
 | AI agent | "screen-aware voice agent" |
-| Own / local language | "in the user's language", "speaks in Tamil" |
-| Real-world difference | Lost input tax credit, a week's wait, data risk → filing in an afternoon |
-| People in control (from Track 1, but the jury will value it) | "never submits or pays without a yes", "waits for her yes" |
-| Local AI on GB10 | "runs on Dell Pro Precision with GB10" |
+| Own / local language | "in the user's language", "in Hindi" |
+| Real-world difference | Rejections, fees, data risk → fewer bounced applications, more people served |
+| People in control (from Track 1, but the jury will value it) | "never submits or pays without a yes", "waits for their yes" |
+| Local AI on GB10 | "runs locally on Dell Pro Precision with GB10" |
 
 ## Before uploading
 
 - [ ] Confirm the team (2 to 4 members) and the captain.
-- [ ] Decide the final product name (Sahayak is a placeholder).
-- [ ] Be ready to defend "files GSTR-1 herself in an afternoon" (a target, not yet measured).
+- [ ] Decide the final product name (Sahayak is a placeholder and a common name in government schemes).
+- [ ] Check Meena's numbers ("about 40 people a day", "a dozen portals") with a real CSC operator if you can. A real quote makes the note much stronger.
 - [ ] Export to `.docx` or PDF on one page and check it still fits.
 - [ ] Captain uploads on Cvent by 18 December, 23:59.
