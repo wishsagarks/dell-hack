@@ -1,14 +1,12 @@
-# Concept Note: Sahayak, a Screen-Aware GST Agent for Small Shops
-
-**Track:** Track 2 · AI for Bharat
+# Concept Note: Sahayak, a Screen-Aware Agent for Government Portals
 
 ## 1. The problem
 
-Millions of small shop owners must file GST returns on an English-only government portal they cannot navigate. They pay accountants to retype paper bills, wait days, and lose input tax credit to typing errors. Asking others for help is risky, because the portal shows their GSTIN, bank and Aadhaar details.
+Track 2 · AI for Bharat (IT). Government services have moved online, but portals like GST are complex and mostly in English. Millions of small shop owners cannot file their own GST returns. They pay accountants to retype paper bills, wait days, and lose input tax credit to typing errors. Asking others for help is risky, because the screen shows their GSTIN, bank and Aadhaar details.
 
 ## 2. Your idea
 
-A screen-aware voice agent for the GST portal. It sees the screen, explains fields in the owner's language, points where to click and fills fields from photographed bills. A GST knowledge graph links each on-screen field to a concept and rule, so it checks GSTINs and tax rates, with reasons. It never submits or pays without a yes. It runs on a Dell Pro Precision with GB10, so screen data stays in the shop.
+A screen-aware voice agent for government portals, starting with GST. It sees the screen, explains fields in the user's language, points where to click and fills fields from photographed bills. A GST knowledge graph links each field to a concept and rule, so it checks GSTINs and tax rates, with reasons. It never submits or pays without a yes. It runs on Dell Pro Precision with GB10, so screen data stays local.
 
 ## 3. Before and after
 
